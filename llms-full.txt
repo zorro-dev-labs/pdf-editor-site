@@ -1,0 +1,2057 @@
+# Offline PDF Editor
+
+> A free PDF editor for Google Chrome that runs entirely on the user's own computer. It edits PDF text, signs, fills forms, redacts, merges, splits, compresses, runs OCR and password-protects PDFs without uploading them anywhere, and keeps working with no internet connection.
+
+- Price: free. No trial, no paid tier, no ads, no account.
+- Privacy: files are processed in the browser on the user's computer and never uploaded. The editor has no server and makes no external network requests; a counter in the editor shows requests that leave the device (zero).
+- Works offline after installation.
+- Platforms: desktop Google Chrome 120 or newer on Windows, macOS, Linux and ChromeOS.
+- Install: Chrome Web Store.
+- Limits: OCR recognises English only. No conversion to or from Word, Excel or PowerPoint. New text in Hebrew, Arabic or Indian scripts is not supported yet.
+- Publisher: Zorro Dev Labs LLC. Support: support@zorrolabs.dev.
+
+Features:
+- Edit the existing text of a PDF
+- True redaction (content under the boxes is deleted from the file)
+- Sign by drawing or typing
+- Fill in PDF forms
+- Highlight, add text, draw and insert images
+- Merge PDFs and organise pages (reorder, rotate, delete, insert)
+- Split PDFs and extract pages
+- Compress PDFs (light, balanced, strong) and batch compression
+- Password protection with AES-256 encryption, optional copy and print restrictions
+- Open password-protected PDFs and remove a known password
+- OCR to make scanned PDFs searchable (English)
+- PDF to PNG, JPG or WebP images; images to PDF
+- Extract embedded images
+- View and remove document metadata
+- Batch processing for many files
+
+Website: https://pdf-editor.one/
+Chrome Web Store: https://chromewebstore.google.com/detail/offline-pdf-editor/ifoemnoigkcnnlfmkcfkckmjgaokehho
+
+This file contains every guide and comparison on https://pdf-editor.one, as Markdown.
+
+
+---
+
+## How to compress a PDF without losing quality
+
+Source: https://pdf-editor.one/guides/compress-pdf/
+Updated: 2026-12-16
+
+> Open the PDF in Offline PDF Editor, choose Tools → Compress, pick Light, Balanced or Strong, and save. Only photos and scans inside the file are re-encoded; text and drawings stay sharp and selectable. In our test a 457 KB brochure went down to 39 KB.
+
+A PDF is usually big for one reason: the pictures inside it. Scans, photos and screenshots take up far more space than text. Good compression shrinks those pictures and leaves the text alone. Bad compression turns every page into a blurry image.
+
+Offline PDF Editor does the good kind. It re-encodes photos and scans, rewrites the file's structure, and keeps text and vector graphics exactly as they were.
+
+Install Offline PDF Editor (free) from the Chrome Web Store: https://chromewebstore.google.com/detail/offline-pdf-editor/ifoemnoigkcnnlfmkcfkckmjgaokehho
+
+## Step 1: Open the PDF
+
+Click the Offline PDF Editor icon in Chrome and open your PDF, or drag it onto the page.
+
+## Step 2: Open Compress
+
+Click **Tools** in the toolbar, then **Compress**. The dialog shows the current file size.
+
+![The Compress dialog with Light, Balanced and Strong options](https://pdf-editor.one/guides/img/compress-dialog.webp)
+
+## Step 3: Pick a level
+
+| Level | Best for | What happens |
+|---|---|---|
+| **Light** | Printing, archiving | Best quality, smaller savings |
+| **Balanced** | Email and sharing | Good quality, good savings (recommended) |
+| **Strong** | Upload limits on portals and forms | Smallest file; photos look softer |
+
+Click **Compress**. When it finishes, you see the new size.
+
+## Step 4: Save
+
+Click **Save** to download the smaller PDF. If it's still too big, open the original again and try **Strong**.
+
+## Compress without opening the editor
+
+On the **Tools** page there is a **Compress** tool too. Drop a PDF, pick a level, and click **Compress**. It shows the result, for example "457.3 KB → 38.9 KB (91% smaller, 3 images recompressed)", and downloads the smaller file. You can also tick **Also remove metadata** to strip the title, author and other hidden details at the same time.
+
+For a whole folder of PDFs, use **Batch** on the same page: drop many files, pick a compression level, and download the results as a ZIP.
+
+## Why didn't my PDF get much smaller?
+
+- **It's mostly text.** Text is already compact. A 200 KB text-only PDF can't become 20 KB without losing something.
+- **Fonts take the space.** Try **Tools → Clean up**, which removes unused objects and font letters the document doesn't use.
+- **It was already compressed.** Files that went through another compressor have little left to squeeze.
+
+## How much quality do I lose?
+
+Text, lines and shapes: none. They aren't touched. Photos and scans: with **Light** you won't see a difference on screen, with **Balanced** you may notice it only when zooming in a lot, and with **Strong** photos get visibly softer but stay readable.
+
+## Why compress offline?
+
+Online compressors need your whole file on their server to work. If the PDF is a contract, an ID or a medical report, that is a copy you can't take back. Offline PDF Editor compresses inside Chrome, on your own computer, with no upload and no size limit set by a server.
+
+## Frequently asked questions
+
+### How do I make a PDF smaller to email it?
+
+Open it in Offline PDF Editor, choose **Tools → Compress → Balanced**, and save. Most mail services accept attachments up to about 20 to 25 MB.
+
+### Does compressing a PDF reduce the quality of the text?
+
+No. Text stays as real, sharp text. Only photos and scanned pages are re-encoded.
+
+### Is there a file size limit?
+
+There is no limit set by a server, because there isn't one. Very large files are limited only by your computer's memory.
+
+### Can I compress several PDFs at once?
+
+Yes. Use **Batch** on the Tools page to compress many PDFs and download them as one ZIP.
+
+### Is it free?
+
+Yes, with no daily limit, no watermark and no account.
+
+---
+
+## How to delete pages from a PDF for free
+
+Source: https://pdf-editor.one/guides/delete-pages-from-pdf/
+Updated: 2026-12-16
+
+> Open the PDF in Offline PDF Editor, go to the page and click Tools → Delete under Current page. To remove several pages at once, choose Tools → Organise pages, hover each page and delete it, then click Apply. Save when you're done.
+
+Blank pages from a double-sided scan, a cover sheet you don't need, a duplicate page in a contract, the terms and conditions nobody reads: deleting pages is one of the most common PDF chores.
+
+Offline PDF Editor deletes pages inside Chrome on your own computer, with undo if you remove the wrong one.
+
+Install Offline PDF Editor (free) from the Chrome Web Store: https://chromewebstore.google.com/detail/offline-pdf-editor/ifoemnoigkcnnlfmkcfkckmjgaokehho
+
+## Delete a single page
+
+1. Click the Offline PDF Editor icon in Chrome and open the PDF.
+2. Go to the page you want to remove. Click the sidebar button at the top left to see page thumbnails, and click one to jump to it.
+3. Click **Tools** in the toolbar.
+4. Under **Current page**, click **Delete**.
+
+![The page sidebar and the Tools panel with the Delete button for the current page](https://pdf-editor.one/guides/img/rotate-delete-page.webp)
+
+Removed the wrong page? Click **Undo** at the top of the Tools panel.
+
+## Delete several pages at once
+
+1. Click **Tools**, then **Organise pages**.
+2. Hover over a page and click its delete button. Repeat for every page you want gone.
+3. Click **Apply**.
+
+![The Organise pages window showing all pages of a contract as thumbnails](https://pdf-editor.one/guides/img/organize-pages.webp)
+
+## Save the result
+
+Click **Save**. Chrome saves the shorter PDF as a new download, and your original file isn't changed.
+
+## Delete pages across several PDFs
+
+On the **Tools** page, **Merge & organise** shows every page of every file you add. Click pages to select them, click **Delete selected**, and download the result. This is handy when you're combining files and want to drop pages at the same time; see [how to merge PDFs](https://pdf-editor.one/guides/merge-pdf-without-uploading/).
+
+## Keep only a few pages instead
+
+If you want to keep 3 pages of a 40-page document, it's faster to pick the pages you want than to delete the rest. Use [Extract pages](https://pdf-editor.one/guides/extract-pages-from-pdf/): click the pages to keep and download them as a new PDF.
+
+## Frequently asked questions
+
+### How do I remove a page from a PDF for free?
+
+Open it in Offline PDF Editor, go to the page, and click **Tools → Delete** under Current page. Then click **Save**.
+
+### Can I undo deleting a page?
+
+Yes. Click **Undo** in the Tools panel. Undo is available until you close the document, and your original file is never changed.
+
+### How do I delete blank pages from a scanned PDF?
+
+Open **Tools → Organise pages**, delete the blank pages from the thumbnails, and click **Apply**. Blank pages are easy to spot in the thumbnail view.
+
+### Is the PDF uploaded?
+
+No. Pages are removed by your browser on your computer, with no upload.
+
+### Can I delete pages from a protected PDF?
+
+Yes, if you know the password. Enter it when you open the file; the protection is kept when you save.
+
+---
+
+## How to edit a PDF offline, for free, without uploading it
+
+Source: https://pdf-editor.one/guides/edit-pdf-offline/
+Updated: 2026-12-16
+
+> Install Offline PDF Editor in Chrome, click its icon, and open your PDF. Everything happens on your computer: you can edit text, sign, fill forms, redact, merge, split, compress and password-protect, even with Wi-Fi switched off.
+
+Most free PDF editors are websites. You upload your file, their server changes it, and you download the result. That works, but your contract, bank statement or medical letter now sits on a computer you don't control.
+
+Offline PDF Editor is different. It is a free Chrome extension that does all the work inside your browser, on your own computer. There is no server to upload to. Once it is installed, it keeps working with no internet connection at all.
+
+## What you need
+
+- Google Chrome (version 120 or newer) on Windows, Mac, Linux or a Chromebook.
+- The PDF you want to change, saved on your computer.
+- About one minute to install the extension. No account, email address or credit card.
+
+## Step 1: Install Offline PDF Editor
+
+Open the Chrome Web Store page and click **Add to Chrome**. At install time it asks for no access to the websites you visit.
+
+Install Offline PDF Editor (free) from the Chrome Web Store: https://chromewebstore.google.com/detail/offline-pdf-editor/ifoemnoigkcnnlfmkcfkckmjgaokehho
+
+Tip: click the puzzle icon in Chrome's toolbar and pin Offline PDF Editor, so its icon is always one click away.
+
+## Step 2: Open your PDF
+
+Click the Offline PDF Editor icon. A new tab opens with the start screen. Now either:
+
+- click **Open a PDF** and pick the file, or
+- drag the PDF from your desktop or file manager onto the page.
+
+The document opens instantly, because nothing has to be sent anywhere.
+
+![A contract open in Offline PDF Editor, with the editing toolbar at the top](https://pdf-editor.one/guides/img/pdf-open.webp)
+
+If you want PDF links on the web to open in the editor too, click **Make default PDF viewer** on the start screen. This is optional and off by default. Chrome asks for your permission when you switch it on.
+
+## Step 3: Pick a tool
+
+The toolbar across the top holds the tools you use on the page itself:
+
+- **Edit text** changes the PDF's own words. See [how to edit text in a PDF](https://pdf-editor.one/guides/edit-pdf-text/).
+- **Images** moves or deletes pictures in the file.
+- **Highlight**, **Add text**, **Draw** and **Add image** add notes on top. See [how to highlight a PDF](https://pdf-editor.one/guides/highlight-pdf/).
+- **Sign** adds a drawn or typed signature. See [how to sign a PDF](https://pdf-editor.one/guides/sign-pdf/).
+- **Redact** removes sensitive content for real. See [how to redact a PDF](https://pdf-editor.one/guides/redact-pdf/).
+
+Click **Tools** on the right for everything that changes the document as a whole: organising pages, extracting and splitting, password protection, compression, OCR, removing metadata and saving pages as images.
+
+![The Tools panel listing page tools, edit tools and security options](https://pdf-editor.one/guides/img/tools-panel.webp)
+
+For jobs that involve several files, such as merging PDFs or turning photos into a PDF, use the separate **Tools** page. You reach it from the start screen.
+
+## Step 4: Save your PDF
+
+Click **Save**. Chrome saves the edited PDF to your downloads folder, or asks where to put it if you have set Chrome up that way. Your original file is not touched, so you always have the version you started with.
+
+## Check that it really stays offline
+
+You don't have to take our word for it. Try any of these:
+
+1. Look at the counter at the top right of the editor. It counts every request that leaves your device, and it stays at zero.
+2. Turn off Wi-Fi or unplug your network cable, then open and edit a PDF. Everything still works.
+3. Open Chrome's developer tools (F12), choose the Network tab, and edit a file. You will see only the extension's own files loading.
+
+![The network log in Offline PDF Editor saying that no request has left the device](https://pdf-editor.one/guides/img/network-counter.webp)
+
+## What you can do offline
+
+| Task | Where to find it |
+|---|---|
+| Change existing text | Toolbar: Edit text |
+| Sign, fill forms, highlight | Toolbar |
+| Remove sensitive content | Toolbar: Redact |
+| Merge PDFs | Tools page: Merge & organise |
+| Split, extract, delete or rotate pages | Tools panel or Tools page |
+| Compress | Tools panel or Tools page |
+| Password-protect or unlock | Tools panel: Password protection |
+| Make a scan searchable (English OCR) | Tools panel or Tools page |
+| PDF to JPG or PNG, and images to PDF | Tools panel or Tools page |
+| Remove hidden metadata | Tools panel: Document properties |
+
+## Frequently asked questions
+
+### Is Offline PDF Editor really free?
+
+Yes. Every feature is free, with no trial, no watermark on your files and no account.
+
+### Does it work without an internet connection?
+
+Yes. After installation the editor needs no connection at all. You can open, edit and save PDFs on a plane or with Wi-Fi switched off.
+
+### Are my files uploaded anywhere?
+
+No. The editor has no server. Your PDFs are read and written by your own browser, and the network counter shows that nothing leaves your device.
+
+### Can I use it on a Mac or a Chromebook?
+
+Yes. It runs wherever desktop Chrome runs: Windows, macOS, Linux and ChromeOS.
+
+### Do I need Adobe Acrobat?
+
+No. Offline PDF Editor covers the everyday jobs people buy Acrobat for, such as editing text, signing, redacting, merging, compressing and password protection. See the [Acrobat comparison](https://pdf-editor.one/alternatives/adobe-acrobat-alternative/).
+
+---
+
+## How to edit the existing text in a PDF for free
+
+Source: https://pdf-editor.one/guides/edit-pdf-text/
+Updated: 2026-12-16
+
+> Open the PDF in Offline PDF Editor, click Edit text, click the line you want to change and retype it. Press Enter to apply. The old words are removed from the file and your new text reuses the document's own font whenever it has the letters you type.
+
+A PDF is meant to look the same everywhere, which is also why it is awkward to change. Most free tools only let you put a white box over the old words and type on top. That looks wrong as soon as the fonts don't match, and the old text is still in the file underneath.
+
+Offline PDF Editor edits the text itself. You click a line, change it, and the original words are replaced in the file.
+
+## What you can change
+
+- Typos and spelling mistakes
+- Names, addresses and phone numbers
+- Dates, prices, amounts and invoice numbers
+- Whole sentences on a line
+
+It works on PDFs that contain real text, such as files exported from Word, Google Docs, accounting software or a website. If your PDF is a scan (a photo of paper), there is no text to edit yet. Run [OCR](https://pdf-editor.one/guides/ocr-pdf/) first to find the words, or use **Add text** to write on top of the page.
+
+Install Offline PDF Editor (free) from the Chrome Web Store: https://chromewebstore.google.com/detail/offline-pdf-editor/ifoemnoigkcnnlfmkcfkckmjgaokehho
+
+## Step 1: Open the PDF
+
+Click the Offline PDF Editor icon in Chrome, then click **Open a PDF** or drag your file onto the page. Nothing is uploaded; the file opens on your computer.
+
+## Step 2: Click Edit text
+
+Click **Edit text** in the toolbar. A bar at the top explains the mode, and each line of text on the page becomes clickable.
+
+## Step 3: Click a line and retype it
+
+Click the line you want to change. Type your correction; you can use the arrow keys, Backspace, and Ctrl+A (Cmd+A on a Mac) to select the whole line.
+
+![Changing the fee and payment terms in a contract with the Edit text tool](https://pdf-editor.one/guides/img/edit-text.webp)
+
+- Press **Enter** to apply the change.
+- Press **Esc** to cancel and keep the original line.
+
+Repeat for as many lines as you need. When you are finished, click **Done** in the bar at the top.
+
+## Step 4: Save
+
+Click **Save**. Chrome saves the edited PDF as a new download, and your original file stays as it was.
+
+## How the font matching works
+
+Your new text is drawn with the document's own font whenever that font contains the letters you type. Many PDFs only store the letters they actually use, though. If you add a letter the file doesn't have, Offline PDF Editor uses the closest standard font instead (a Helvetica- or Times-style font), so the text is always readable.
+
+New text in Latin, Greek and Cyrillic scripts and in Chinese, Japanese and Korean works. Right-to-left scripts such as Hebrew and Arabic, and Indian scripts, are not supported for new text yet.
+
+## Other ways to change a PDF
+
+| You want to | Use |
+|---|---|
+| Change words already on the page | **Edit text** |
+| Add a new note or label | **Add text** |
+| Move or delete a picture | **Images** |
+| Remove sensitive words for good | [Redact](https://pdf-editor.one/guides/redact-pdf/) |
+| Fill in a form | [Select tool, then click the fields](https://pdf-editor.one/guides/fill-pdf-form/) |
+| Add your signature | [Sign](https://pdf-editor.one/guides/sign-pdf/) |
+
+## Why edit PDFs offline?
+
+The documents people need to fix are often the sensitive ones: contracts, invoices, CVs, tax forms. When you use an online editor, that file is uploaded to someone else's server. With Offline PDF Editor the whole job happens in your browser, and you can check the counter at the top right: it stays at zero external requests.
+
+## Frequently asked questions
+
+### Can I edit a PDF without Adobe Acrobat?
+
+Yes. Offline PDF Editor edits the existing text of a PDF for free in Chrome. You don't need Acrobat or any other paid software.
+
+### Why can't I click on the text in my PDF?
+
+The page is probably a scanned image, so there is no text to edit. Run OCR to make it searchable, or use **Add text** to type on top of the page.
+
+### Will the edited text look the same as the rest?
+
+Usually, yes. The editor reuses the document's own font when it contains the letters you type, and falls back to a similar standard font when it doesn't.
+
+### Is the old text really removed?
+
+Yes. The original words are removed from the file, not covered up. If you need to delete something so it can never be recovered, use [redaction](https://pdf-editor.one/guides/redact-pdf/), which is built for that.
+
+### Can I edit a password-protected PDF?
+
+Yes, if you know the password. Offline PDF Editor asks for it when you open the file, checks it on your device, and keeps the protection when you save.
+
+---
+
+## How to extract images from a PDF for free
+
+Source: https://pdf-editor.one/guides/extract-images-from-pdf/
+Updated: 2026-12-16
+
+> Open the PDF in Offline PDF Editor and choose Tools → Extract images. Every picture in the file is shown with its page, size and resolution. Untick the ones you don't need and click Download. The images are saved at their original resolution, not as screenshots.
+
+A brochure, a catalogue, a report full of charts: sometimes you need the pictures out of a PDF. Taking a screenshot loses quality. Extracting gets you the original image file that was put into the PDF, at full resolution.
+
+Offline PDF Editor extracts images inside Chrome on your own computer.
+
+Install Offline PDF Editor (free) from the Chrome Web Store: https://chromewebstore.google.com/detail/offline-pdf-editor/ifoemnoigkcnnlfmkcfkckmjgaokehho
+
+## Step 1: Open the PDF
+
+Click the Offline PDF Editor icon in Chrome and open the PDF, or drag it onto the page.
+
+## Step 2: Open Extract images
+
+Click **Tools** in the toolbar, then **Extract images** in the Export section. The window shows a preview of every picture embedded in the file, with its page number, size in pixels and file size.
+
+![Extract images showing three photos from page 1 of a brochure, with their sizes](https://pdf-editor.one/guides/img/extract-images.webp)
+
+## Step 3: Pick the images
+
+All images are selected at first. Untick the ones you don't want, or use **Select all** and **Select none**.
+
+**Hide small images** is on by default. It hides icons, bullets and decorative lines, which most people don't want. Untick it to see everything.
+
+## Step 4: Download
+
+Click **Download**. One image downloads on its own; several download together as a ZIP.
+
+## Extract images vs PDF to JPG
+
+| You want | Use |
+|---|---|
+| The original photos and graphics inside the PDF | **Extract images** |
+| A picture of a whole page, text and all | [PDF to JPG](https://pdf-editor.one/guides/pdf-to-jpg/) |
+
+## Why some images can't be extracted
+
+- **Charts and diagrams drawn as shapes**, not pictures, aren't images in the file. Use [PDF to JPG](https://pdf-editor.one/guides/pdf-to-jpg/) to capture the page instead.
+- **Scanned PDFs** usually contain one big image per page. Extracting gives you the full page scan.
+
+## Frequently asked questions
+
+### How do I save an image from a PDF?
+
+Open the PDF in Offline PDF Editor, choose **Tools → Extract images**, select the image and click **Download**.
+
+### Are the extracted images full quality?
+
+Yes. They are the original images stored in the PDF, at their original resolution.
+
+### Can I extract all images at once?
+
+Yes. Keep them all selected and click **Download** to get a ZIP.
+
+### Is my PDF uploaded?
+
+No. Images are extracted by your browser on your computer.
+
+### Is it free?
+
+Yes, with no limit on files or images.
+
+---
+
+## How to extract pages from a PDF for free
+
+Source: https://pdf-editor.one/guides/extract-pages-from-pdf/
+Updated: 2026-12-16
+
+> Open the PDF in Offline PDF Editor and choose Tools → Extract pages. Click the pages you want, or type them like 1-3 or 2, 5, 8-10, and click Download PDF. You get a new PDF with just those pages.
+
+You need page 4 of a 60-page report for a meeting, or just the signature pages of a contract, or one month from a yearly statement. Extracting pages saves them as a new, smaller PDF and leaves the rest behind.
+
+Offline PDF Editor extracts pages inside Chrome on your own computer, so the full document never has to be uploaded.
+
+Install Offline PDF Editor (free) from the Chrome Web Store: https://chromewebstore.google.com/detail/offline-pdf-editor/ifoemnoigkcnnlfmkcfkckmjgaokehho
+
+## Step 1: Open the PDF
+
+Click the Offline PDF Editor icon in Chrome and open the PDF, or drag it onto the page.
+
+## Step 2: Open Extract pages
+
+Click **Tools** in the toolbar, then **Extract pages** in the Pages section. A window shows every page as a thumbnail.
+
+## Step 3: Choose the pages
+
+- **Click** thumbnails to select or deselect them, or
+- **type** the pages in the box at the top, such as `1-3` or `2, 5, 8-10`.
+
+The **All**, **None**, **Odd** and **Even** buttons help with long documents. The count at the bottom shows how many pages are selected.
+
+![Extract pages with pages 1 to 3 of a five-page contract selected](https://pdf-editor.one/guides/img/extract-pages.webp)
+
+## Step 4: Remove them from the original too (optional)
+
+Tick **Also remove these pages from this PDF** if you want to move the pages out rather than copy them. For example, you can take the appendix out of a report and keep both parts.
+
+## Step 5: Download
+
+Click **Download PDF**. Chrome saves a new PDF with only the selected pages, in their original order.
+
+## Extract pages without opening the editor
+
+On the **Tools** page, choose **Split**, drop in the PDF, pick **Extract these pages into one file** and type the pages. See [how to split a PDF](https://pdf-editor.one/guides/split-pdf/).
+
+## Extract vs split vs delete
+
+| You want | Use |
+|---|---|
+| One new PDF with some of the pages | **Extract pages** |
+| Several PDFs, each with part of the document | [Split](https://pdf-editor.one/guides/split-pdf/) |
+| The same PDF without some pages | [Delete pages](https://pdf-editor.one/guides/delete-pages-from-pdf/) |
+
+## Frequently asked questions
+
+### How do I save one page of a PDF as a separate file?
+
+Open **Tools → Extract pages**, click that page, and click **Download PDF**.
+
+### Can I extract pages that aren't next to each other?
+
+Yes. Click them one by one, or type them with commas, such as `2, 7, 12-14`.
+
+### Does extracting change my original PDF?
+
+No, unless you tick **Also remove these pages from this PDF** and then save the document.
+
+### Is the PDF uploaded?
+
+No. Pages are extracted by your browser on your computer.
+
+### Is it free?
+
+Yes, with no page limit and no watermark.
+
+---
+
+## How to fill in a PDF form for free in Chrome
+
+Source: https://pdf-editor.one/guides/fill-pdf-form/
+Updated: 2026-12-16
+
+> Open the form in Offline PDF Editor and click into the fields to type. Tick checkboxes, choose from drop-down lists, add your signature with Sign, then click Save. If the form has no clickable fields, use Add text to type wherever you need.
+
+Application forms, tax forms, consent forms, rental applications: they usually arrive as PDFs and usually ask for your personal details. Filling them in on your own computer, rather than on a website, keeps those details with you.
+
+Offline PDF Editor fills in PDF forms in Chrome. It supports text fields, checkboxes, radio buttons and drop-down lists, and lets you add a signature in the same place.
+
+Install Offline PDF Editor (free) from the Chrome Web Store: https://chromewebstore.google.com/detail/offline-pdf-editor/ifoemnoigkcnnlfmkcfkckmjgaokehho
+
+## Step 1: Open the form
+
+Click the Offline PDF Editor icon in Chrome and click **Open a PDF**, or drag the form onto the page.
+
+## Step 2: Fill in the fields
+
+Fillable fields are shaded. Click a field and type. Press **Tab** to jump to the next field.
+
+![A PDF membership form being filled in, with text fields, a drop-down and a ticked checkbox](https://pdf-editor.one/guides/img/fill-form.webp)
+
+- **Checkboxes and radio buttons:** click to tick.
+- **Drop-down lists:** click and choose an option.
+- **Dates and numbers:** type them as the form shows, for example DD/MM/YYYY.
+
+## Step 3: Sign it
+
+If the form needs a signature, click **Sign** in the toolbar, draw or type your signature, click **Insert**, and drag it onto the signature line. See [how to sign a PDF](https://pdf-editor.one/guides/sign-pdf/) for details.
+
+## Step 4: Save
+
+Click **Save**. Chrome saves a filled-in copy. Open it to check everything is there before you send it.
+
+## What if the form has no fillable fields?
+
+Many PDFs are just printed forms turned into a PDF, with lines and boxes but no clickable fields. You can still fill them in:
+
+1. Click **Add text** in the toolbar.
+2. Click where you want to write and type.
+3. Change the size and colour of the text in the bar that appears.
+4. Drag the text box to line it up with the form line.
+
+To tick a box on such a form, use **Add text** and type an X, or use **Draw**.
+
+## Tips
+
+- **Keep a blank copy.** Saving creates a new file, so your empty form stays available for next time.
+- **Sending the form by email?** Consider [adding a password](https://pdf-editor.one/guides/password-protect-pdf/) if it contains ID numbers, bank details or health information.
+- **Typo in the printed form itself?** You can even correct the form's own text with [Edit text](https://pdf-editor.one/guides/edit-pdf-text/).
+
+## Frequently asked questions
+
+### How do I fill out a PDF form without Adobe?
+
+Open it in Offline PDF Editor in Chrome, click into the fields and type, then save. It's free.
+
+### Why can't I type in my PDF form?
+
+The form probably has no fillable fields. Use **Add text** to type on top of the page wherever you need.
+
+### Is my information uploaded when I fill in a form?
+
+No. The form is filled in and saved by your browser on your computer. Nothing is sent anywhere.
+
+### Can I save a partly filled form and finish it later?
+
+Yes. Save it, then open the saved copy later and carry on.
+
+### Can I fill in a PDF form on a Mac?
+
+Yes. Offline PDF Editor works in Chrome on macOS, Windows, Linux and ChromeOS.
+
+---
+
+## How to highlight and annotate a PDF in Chrome
+
+Source: https://pdf-editor.one/guides/highlight-pdf/
+Updated: 2026-12-16
+
+> Open the PDF in Offline PDF Editor, click Highlight in the toolbar, pick a colour and drag across the text. Use Add text for notes, Draw for freehand marks and Add image for pictures. Click Save to keep a marked-up copy.
+
+Reading a contract, studying for an exam, reviewing a report: highlighting the important parts and writing notes in the margin helps. Chrome's built-in PDF viewer has only basic markup tools. Offline PDF Editor gives you text highlighting in several colours, text notes and pictures, and saves them into the file.
+
+Install Offline PDF Editor (free) from the Chrome Web Store: https://chromewebstore.google.com/detail/offline-pdf-editor/ifoemnoigkcnnlfmkcfkckmjgaokehho
+
+## Step 1: Open the PDF
+
+Click the Offline PDF Editor icon in Chrome and open the PDF, or drag it onto the page.
+
+## Step 2: Highlight text
+
+1. Click **Highlight** in the toolbar.
+2. Pick one of the four colours that appear next to the toolbar: yellow, green, blue or pink.
+3. Drag across the text you want to highlight.
+
+![A sentence about confidentiality highlighted in yellow in a contract](https://pdf-editor.one/guides/img/highlight.webp)
+
+To remove a highlight, click it and click the bin icon.
+
+## Step 3: Add notes, drawings and pictures
+
+| Tool | What it does |
+|---|---|
+| **Add text** | Click anywhere and type a note. Change its size and colour in the bar that appears. |
+| **Draw** | Draw freehand: circle a figure, underline, add an arrow. Choose colour and thickness. |
+| **Add image** | Put a picture, logo or stamp on the page. Drag and resize it. |
+| **Sign** | Add your signature. See [how to sign a PDF](https://pdf-editor.one/guides/sign-pdf/). |
+
+Click **Select** (the arrow) to go back to normal mode, move what you added, or fill in forms.
+
+## Step 4: Save
+
+Click **Save**. The highlights and notes are saved in the PDF, so they show up in other PDF readers too.
+
+## Want to change the document's own text?
+
+Highlights and notes sit on top of the page. To correct the words themselves, use [Edit text](https://pdf-editor.one/guides/edit-pdf-text/).
+
+## Tips for studying and reviewing
+
+- **Use colours as a code.** For example, yellow for key points, green for definitions, pink for questions.
+- **Search first.** Type a word into the search box at the top right to find every place it appears, then highlight what matters.
+- **Scanned handouts?** Run [OCR](https://pdf-editor.one/guides/ocr-pdf/) first, so you can select and highlight the text.
+
+## Frequently asked questions
+
+### How do I highlight text in a PDF in Chrome?
+
+Install Offline PDF Editor, open the PDF, click **Highlight**, pick a colour and drag across the text. Then click **Save**.
+
+### Why can't I highlight text in my PDF?
+
+The page is probably a scan, which has no selectable text. Run OCR first, or use **Draw** to mark it up by hand.
+
+### Will my highlights show in other PDF readers?
+
+Yes. They are saved as standard PDF highlights.
+
+### Can I remove a highlight?
+
+Yes. Click it and click the bin icon, or press Ctrl+Z (Cmd+Z on a Mac) straight after adding it.
+
+### Is my PDF uploaded?
+
+No. Highlighting and saving happen in your browser on your computer.
+
+---
+
+## Is it safe to upload PDFs to online PDF editors?
+
+Source: https://pdf-editor.one/guides/is-it-safe-to-upload-pdf-online/
+Updated: 2026-12-16
+
+> For a menu or a flyer, usually yes. For contracts, IDs, bank statements, payslips, medical or legal documents, it's a risk you don't need to take. Uploading gives a copy of your file to a company you don't know, on servers you can't check. An offline editor does the same jobs without the copy.
+
+Free online PDF tools are convenient: search "merge PDF", click the first result, drop your file in, done. But every one of those sites works the same way. Your file is uploaded to their server, processed there, and sent back. For a few minutes or a few hours, and sometimes longer, a copy of your document lives on someone else's computer.
+
+Whether that matters depends on what is in the PDF.
+
+## What happens when you upload a PDF
+
+1. **The file travels** over the internet to the company's servers, which may be in another country.
+2. **It is stored** while it is processed, and often for a while afterwards so you can download the result. Many services say they delete files after one or a few hours; you have to trust that this happens.
+3. **It may be copied** into backups, logs, caches or third-party cloud storage that the service uses.
+4. **People and programs may see it:** staff with server access, contractors, and in some cases automated systems that analyse documents.
+5. **If the service is breached**, stored files can leak.
+
+None of this means a given site is careless. It means you are relying on promises you can't verify, for a file you have already handed over.
+
+## Documents you should not upload
+
+Think twice before uploading anything that contains:
+
+- ID documents: passports, driving licences, residence permits
+- Financial details: bank statements, payslips, tax returns, IBANs and card numbers
+- Health information: medical reports, prescriptions, insurance claims
+- Legal documents: contracts, court papers, settlement agreements, NDAs
+- Other people's personal data: CVs, HR files, customer lists, student records
+
+If you work for a company, its data-protection rules may forbid uploading such files to unapproved services. Under laws like the GDPR, sending personal data to an outside service usually needs a legal basis and a data-processing agreement.
+
+## Questions to ask an online PDF site
+
+If you do use an online tool, look for clear answers to these in its privacy policy:
+
+- How long are files kept, and is deletion automatic?
+- Where are the servers, and which other companies (hosting, analytics, AI providers) can access the files?
+- Are files used to train or improve any models?
+- Is there a data-processing agreement for business use?
+
+Vague answers are an answer too. Our comparisons with [Smallpdf](https://pdf-editor.one/alternatives/smallpdf-alternative/), [iLovePDF](https://pdf-editor.one/alternatives/ilovepdf-alternative/) and [PDF24](https://pdf-editor.one/alternatives/pdf24-alternative/) quote what each service says about this.
+
+## The alternative: edit PDFs on your own computer
+
+Desktop software avoids uploading, but it is often expensive or heavy to install. A browser extension that works locally gives you the convenience of a website without the upload.
+
+Offline PDF Editor is a free Chrome extension built that way. It edits text, signs, fills forms, redacts, merges, splits, compresses, runs OCR and password-protects PDFs, all inside your browser. It has no server and no account. Once installed, it works with no internet connection at all.
+
+Install Offline PDF Editor (free) from the Chrome Web Store: https://chromewebstore.google.com/detail/offline-pdf-editor/ifoemnoigkcnnlfmkcfkckmjgaokehho
+
+## How to check a tool doesn't upload your files
+
+Don't rely on marketing words like "secure" or "private". Check:
+
+1. **Pull the plug.** Turn off Wi-Fi and try the tool. If it still works, the processing is local.
+2. **Watch the network.** In Chrome, press F12, open the Network tab, and use the tool. Uploads show up as large requests to outside addresses.
+3. **Look for a counter.** Offline PDF Editor shows a live count of requests that leave your device at the top of the editor. It stays at zero.
+
+![The network log in Offline PDF Editor: no request has left the device](https://pdf-editor.one/guides/img/network-counter.webp)
+
+## Frequently asked questions
+
+### Do online PDF editors keep my files?
+
+Most keep them at least while they process them, and many for one or more hours afterwards. Some keep them longer or in backups. Check each service's privacy policy.
+
+### Is it safe to upload a PDF with my bank details?
+
+It's safer not to. Use a tool that works on your own computer, such as [Offline PDF Editor](https://pdf-editor.one/guides/edit-pdf-offline/), so the file never leaves your device.
+
+### Is "HTTPS" or "256-bit SSL" on a PDF website enough?
+
+HTTPS protects the file on its way to the server. It doesn't protect it once it's there. The question is what happens on the server.
+
+### Can my employer stop me from using online PDF tools?
+
+Many companies do, because uploading customer or employee data to unapproved services can break data-protection rules. A local tool is usually easier for IT to approve, because no data leaves the device.
+
+### How do I edit a PDF without uploading it?
+
+Install Offline PDF Editor in Chrome, open the PDF, and edit it. Everything happens on your computer. See [how to edit a PDF offline](https://pdf-editor.one/guides/edit-pdf-offline/).
+
+---
+
+## How to convert JPG images to PDF offline, for free
+
+Source: https://pdf-editor.one/guides/jpg-to-pdf/
+Updated: 2026-12-16
+
+> Open the Offline PDF Editor Tools page, choose Images to PDF, and drop in your pictures. Put them in order, choose a page size and margin, and click Create PDF. Each image becomes one page of a single PDF.
+
+Photos of receipts for an expense claim. Phone pictures of a signed form. Screenshots for a bug report. Many forms and portals only accept a PDF, so you need to turn images into one.
+
+Offline PDF Editor converts images to PDF inside Chrome on your own computer. Photos of IDs and documents stay with you.
+
+Install Offline PDF Editor (free) from the Chrome Web Store: https://chromewebstore.google.com/detail/offline-pdf-editor/ifoemnoigkcnnlfmkcfkckmjgaokehho
+
+## Step 1: Open Images to PDF
+
+Click the Offline PDF Editor icon in Chrome, click **Tools** on the start screen, and choose **Images to PDF**.
+
+## Step 2: Add your images
+
+Drop the images onto the drop area, or click to choose them. **JPG, PNG, WebP, GIF and BMP** are supported. You can add more images at any time.
+
+![Three photos added to Images to PDF, with page size and margin options](https://pdf-editor.one/guides/img/images-to-pdf.webp)
+
+## Step 3: Put them in order
+
+Each image becomes one page, in the order shown. Use the arrow buttons on each image to move it left or right, and the × to remove it.
+
+## Step 4: Choose page size and margin
+
+- **Page size:** **Same as image** makes each page exactly the size of its picture. **A4** or **US Letter** gives standard pages that print well, with the image fitted onto each page.
+- **Margin:** **None**, **Small** or **Normal**. A small margin looks tidier when printed.
+
+## Step 5: Create the PDF
+
+Click **Create PDF**. Chrome downloads one PDF with all your images. Click **Clear** to start a new one.
+
+## Tips
+
+- **Photos of documents look grey or tilted?** Crop and straighten them in your phone's photo app first; most have a "document" or "scan" mode.
+- **File too big for an upload form?** Run the PDF through [Compress](https://pdf-editor.one/guides/compress-pdf/). Phone photos are large, and Balanced compression usually shrinks them a lot.
+- **Need to search the text?** Run [OCR](https://pdf-editor.one/guides/ocr-pdf/) on the new PDF to make the text searchable (English).
+- **Adding images to an existing PDF?** Create a PDF from the images, then [merge](https://pdf-editor.one/guides/merge-pdf-without-uploading/) it with your document.
+
+## Frequently asked questions
+
+### How do I combine several JPGs into one PDF?
+
+Open **Tools → Images to PDF**, drop in all the images, put them in order and click **Create PDF**.
+
+### Can I convert PNG or screenshots to PDF too?
+
+Yes. JPG, PNG, WebP, GIF and BMP images all work.
+
+### Will the image quality be reduced?
+
+No. JPG and PNG images go into the PDF exactly as they are, and other formats are converted without loss. If you want a smaller file, compress the PDF afterwards.
+
+### Are my photos uploaded?
+
+No. The PDF is created in your browser on your computer, and it works offline.
+
+### Is it free?
+
+Yes, with no limit on images and no watermark.
+
+---
+
+## How to merge PDF files without uploading them
+
+Source: https://pdf-editor.one/guides/merge-pdf-without-uploading/
+Updated: 2026-12-16
+
+> Open the Offline PDF Editor Tools page, choose Merge & organise, and drop in your PDFs. Drag the pages into the right order, delete any you don't need, then click Download PDF. The files are combined on your computer, not on a server.
+
+Merging PDFs is one of the most common things people search for, and most of the answers are websites that ask you to upload your files. That is fine for a menu or a flyer. It is less fine for a set of payslips, a tenancy application or the documents for a mortgage.
+
+Offline PDF Editor merges PDFs inside Chrome, on your own computer. You can also tidy up the result before you save it: put pages in order, rotate sideways scans and drop blank pages.
+
+Install Offline PDF Editor (free) from the Chrome Web Store: https://chromewebstore.google.com/detail/offline-pdf-editor/ifoemnoigkcnnlfmkcfkckmjgaokehho
+
+## Step 1: Open the Tools page
+
+Click the Offline PDF Editor icon in Chrome. On the start screen, click **Tools** at the top right. The Tools page opens with **Merge & organise** selected.
+
+## Step 2: Add your PDFs
+
+Drag your PDFs onto the drop area, or click it and choose the files. You can pick several at once, and you can add more files later; they are added after the pages that are already there.
+
+Every page of every file appears as a thumbnail. A small label under each one tells you which file and page it came from.
+
+![Five contract pages and three report pages shown as thumbnails, ready to merge](https://pdf-editor.one/guides/img/merge.webp)
+
+## Step 3: Put the pages in order
+
+- **Drag** a thumbnail to move a page.
+- Click thumbnails to **select** them (or use **Select all**), then use the **Rotate** buttons to turn them.
+- **Delete selected** removes pages you don't want in the merged file.
+- **Start over** clears everything.
+
+You are not limited to putting whole files one after another. You can mix pages from different files, for example to put a signed page back into the right spot of a contract.
+
+## Step 4: Download the merged PDF
+
+Click **Download PDF**. Chrome saves one combined PDF. Your original files are not changed.
+
+## Add pages to a PDF you already have open
+
+If you are already working on a document in the editor, you don't need the Tools page:
+
+1. Click **Tools** in the toolbar to open the Tools panel.
+2. Choose **Insert a PDF** and pick the file whose pages you want to add.
+3. Click **Save** when you're done.
+
+## Tips for a clean merged file
+
+- **Big file?** Merging scans quickly adds up. Run the result through [Compress](https://pdf-editor.one/guides/compress-pdf/) before you email it.
+- **Sideways pages?** Rotate them before you download; see [how to rotate a PDF](https://pdf-editor.one/guides/rotate-pdf/).
+- **Password-protected files?** Open them in the editor with their password first and save an unprotected copy, then merge. See [how to remove a password](https://pdf-editor.one/guides/remove-pdf-password/).
+
+## Why merge PDFs offline?
+
+People merge PDFs to send a complete set of documents: proof of income, ID, bank statements, medical letters. Those are exactly the files that shouldn't sit on someone else's server. Offline PDF Editor has no server, works with no internet connection, and shows a live count of requests leaving your device (zero).
+
+## Frequently asked questions
+
+### Is there a limit on how many PDFs I can merge?
+
+There is no set limit on the number of files or pages. Very large documents are limited only by your computer's memory.
+
+### Can I merge PDFs without Adobe Acrobat?
+
+Yes. Merging is free in Offline PDF Editor, with no account and no watermark.
+
+### Do my files get uploaded when I merge them?
+
+No. The files are read and combined by your browser on your computer. Nothing is sent anywhere, and it works with Wi-Fi switched off.
+
+### Can I merge only some pages from each PDF?
+
+Yes. Add all the files, delete the pages you don't want, and download. Or [extract the pages you need](https://pdf-editor.one/guides/extract-pages-from-pdf/) from each file first.
+
+### Can I merge images and PDFs together?
+
+Turn the images into a PDF first with [Images to PDF](https://pdf-editor.one/guides/jpg-to-pdf/), then merge that PDF with the others.
+
+---
+
+## How to make a scanned PDF searchable with free OCR
+
+Source: https://pdf-editor.one/guides/ocr-pdf/
+Updated: 2026-12-16
+
+> Open the Offline PDF Editor Tools page, choose OCR, drop in your scanned PDF and click Run OCR. It recognises the English text on each page and adds an invisible text layer, so you can search, select and copy, while the pages look exactly as before.
+
+A scanned PDF is a stack of photos of paper. You can read it, but your computer can't: search finds nothing, you can't copy a sentence, and screen readers stay silent. OCR (optical character recognition) fixes that by reading the letters in the image and adding the text to the file.
+
+Offline PDF Editor runs OCR inside Chrome on your own computer. Your scans, which are often IDs, letters or signed contracts, are never uploaded.
+
+> OCR in Offline PDF Editor currently recognises **English** text. Pages in other languages may give poor results.
+
+Install Offline PDF Editor (free) from the Chrome Web Store: https://chromewebstore.google.com/detail/offline-pdf-editor/ifoemnoigkcnnlfmkcfkckmjgaokehho
+
+## Step 1: Open the OCR tool
+
+Click the Offline PDF Editor icon in Chrome, click **Tools** on the start screen, and choose **OCR (searchable PDF)** in the left menu.
+
+## Step 2: Add your scanned PDF
+
+Drop the PDF onto the drop area or click to choose it. The tool shows the number of pages.
+
+![The OCR tool with a one-page scanned PDF loaded and a Run OCR button](https://pdf-editor.one/guides/img/ocr.webp)
+
+Leave **Skip pages that already contain text** ticked. Pages that already have real text don't need OCR, and skipping them saves time.
+
+## Step 3: Run OCR
+
+Click **Run OCR**. Progress is shown page by page; a typical page takes a few seconds. When it's done, you see how many words were recognised, and the searchable PDF downloads with "-searchable" added to its name.
+
+## Step 4: Check the result
+
+Open the new file and press Ctrl+F (Cmd+F on a Mac) to search for a word from the page. It should be found and highlighted. You can now select and copy text too.
+
+The pages look exactly as before. The recognised text sits invisibly behind the image, which is how searchable PDFs from professional scanners work too.
+
+## OCR the PDF you have open
+
+If the scan is already open in the editor, click **Tools** in the toolbar and choose **Make searchable (OCR)**. Then click **Save**.
+
+## Getting better results
+
+- **Scan at 300 dpi.** Lower resolutions make small letters hard to read.
+- **Keep pages straight.** Slightly tilted pages are fine; sideways pages are not. [Rotate them](https://pdf-editor.one/guides/rotate-pdf/) first.
+- **Good contrast helps.** Black text on white paper works best. Faded receipts and coloured paper give weaker results.
+- **Check important numbers.** OCR is best effort. For amounts, account numbers and dates, compare the recognised text with the image.
+
+## Many scans at once
+
+Use **Batch** on the Tools page: drop many PDFs, choose **OCR**, and download all the searchable files in one ZIP.
+
+## Frequently asked questions
+
+### How do I make a scanned PDF searchable for free?
+
+Open **Tools → OCR** in Offline PDF Editor, drop in the scan and click **Run OCR**. You get a searchable copy of the PDF.
+
+### Which languages does the OCR support?
+
+English. Other languages are not supported yet.
+
+### Will OCR change how my PDF looks?
+
+No. The text is added as an invisible layer behind the page image. The pages look the same.
+
+### Can I edit the text after OCR?
+
+The text becomes searchable and copyable. To change what the page shows, use [Edit text](https://pdf-editor.one/guides/edit-pdf-text/) or **Add text**.
+
+### Is my scan uploaded for OCR?
+
+No. Recognition runs in your browser on your computer, and it works with no internet connection.
+
+---
+
+## How to password protect a PDF for free
+
+Source: https://pdf-editor.one/guides/password-protect-pdf/
+Updated: 2026-12-16
+
+> Open the PDF in Offline PDF Editor, choose Tools → Password protection, type a password twice and click Set password. When you click Save, the file is encrypted with AES-256. Nobody can open it without the password, and you can also block copying and printing.
+
+Email is not a safe place for a payslip, a passport scan or a medical report. Messages get forwarded, inboxes get hacked, and attachments sit on servers for years. Putting a password on the PDF means that even if the file ends up in the wrong place, it can't be opened.
+
+Offline PDF Editor encrypts PDFs with AES-256, the strongest encryption the PDF format supports. It does it inside Chrome on your computer, so the unprotected file never travels anywhere.
+
+Install Offline PDF Editor (free) from the Chrome Web Store: https://chromewebstore.google.com/detail/offline-pdf-editor/ifoemnoigkcnnlfmkcfkckmjgaokehho
+
+## Step 1: Open the PDF
+
+Click the Offline PDF Editor icon in Chrome and open your PDF, or drag it onto the page.
+
+## Step 2: Open Password protection
+
+Click **Tools** in the toolbar, then **Password protection** in the Security section.
+
+## Step 3: Choose a password
+
+Type the password, then type it again under **Repeat password**. The meter under the first box shows how strong it is. Click the eye icon to check what you typed.
+
+![The Password protection window showing a strong password and options to block copying and printing](https://pdf-editor.one/guides/img/protect-dialog.webp)
+
+A good PDF password is long rather than clever. Three or four unrelated words with a number, such as `Lantern-Mango-47-Quiet`, is strong and easy to read out on the phone. Commas and equals signs can't be used.
+
+## Step 4: Block copying or printing (optional)
+
+Under **When opened, also**, you can tick:
+
+- **Block copying text and images**
+- **Block printing**
+
+![Password protection with the options to block copying and printing switched on](https://pdf-editor.one/guides/img/protect-restrict.webp)
+
+These restrictions are respected by most PDF readers, including Chrome, Edge, Adobe Reader and macOS Preview. They are a polite barrier rather than a lock: someone who can open the file can still take a screenshot. The password itself is what keeps strangers out.
+
+## Step 5: Save
+
+Click **Set password**, then **Save**. The PDF is encrypted with AES-256 as it is saved. Open the saved file to check: your PDF reader should ask for the password.
+
+## Share the password separately
+
+Don't put the password in the same email as the file. Send it by text message, say it on the phone, or agree on it in person. Otherwise anyone who gets the email gets both.
+
+## Write the password down
+
+There is no "forgot password" for an encrypted PDF. If you lose the password, nobody can open the file, including us. Keep it in a password manager.
+
+## Change or remove a password later
+
+Open the protected PDF in Offline PDF Editor (it asks for the password), then go to **Tools → Password protection**. You can set a new password or click **Remove**, then save. The guide on [removing a PDF password](https://pdf-editor.one/guides/remove-pdf-password/) shows the steps.
+
+## Before you protect it
+
+- **Remove what shouldn't be there at all.** A password protects the file, but the person you send it to sees everything. [Redact](https://pdf-editor.one/guides/redact-pdf/) anything they shouldn't see first.
+- **Clear hidden details.** [Remove the metadata](https://pdf-editor.one/guides/remove-pdf-metadata/), such as the author's name and old titles.
+
+## Frequently asked questions
+
+### How do I put a password on a PDF for free?
+
+Open it in Offline PDF Editor, choose **Tools → Password protection**, enter the password twice, click **Set password**, then **Save**.
+
+### How secure is AES-256 PDF encryption?
+
+AES-256 is the strongest encryption in the PDF standard. With a long, unique password, the file can't realistically be opened without it. A short or common password is the weak point, so choose a long one.
+
+### Can I password protect a PDF without Adobe Acrobat?
+
+Yes. Offline PDF Editor does it for free in Chrome, with the same AES-256 encryption.
+
+### Does the recipient need special software?
+
+No. Any normal PDF reader, such as Chrome, Edge, Adobe Reader or macOS Preview, asks for the password and opens the file.
+
+### Is my password sent anywhere?
+
+No. The password and the encryption stay on your computer. Nothing is uploaded.
+
+---
+
+## How to convert a PDF to JPG without uploading it
+
+Source: https://pdf-editor.one/guides/pdf-to-jpg/
+Updated: 2026-12-16
+
+> Open the Offline PDF Editor Tools page, choose PDF to images, drop in your PDF, pick JPG, a resolution and which pages, and click Convert. One page downloads as an image; several pages download together as a ZIP.
+
+Need a page of a PDF as a picture? For a presentation slide, a social media post, a website, or an upload form that only accepts images? Converting PDF pages to JPG is the answer, and you don't need to upload the document to do it.
+
+Offline PDF Editor turns PDF pages into JPG, PNG or WebP images inside Chrome on your own computer.
+
+Install Offline PDF Editor (free) from the Chrome Web Store: https://chromewebstore.google.com/detail/offline-pdf-editor/ifoemnoigkcnnlfmkcfkckmjgaokehho
+
+## Step 1: Open PDF to images
+
+Click the Offline PDF Editor icon in Chrome, click **Tools** on the start screen, and choose **PDF to images**.
+
+## Step 2: Add the PDF
+
+Drop the PDF onto the drop area or click to choose it.
+
+![PDF to images with a report loaded, JPG format and 150 dpi selected](https://pdf-editor.one/guides/img/pdf-to-jpg.webp)
+
+## Step 3: Choose format, resolution and pages
+
+**Format**
+
+| Format | Best for |
+|---|---|
+| **JPG** | Photos, scans, and anywhere that asks for JPG. Smallest files for colourful pages. |
+| **PNG** | Text, diagrams, screenshots. Perfectly sharp edges, larger files. |
+| **WebP** | Websites. Small files with good quality. |
+
+**Resolution**
+
+- **72 dpi:** screens, email previews, quick looks.
+- **150 dpi:** a good default for documents and slides.
+- **300 dpi:** printing, or zooming into small text.
+
+**Pages:** leave it as "all", or type pages and ranges such as `1, 3-5`.
+
+## Step 4: Convert
+
+Click **Convert**. A single page downloads as one image. Several pages download together as a ZIP, with one image per page.
+
+## Convert pages from the PDF you have open
+
+In the editor, click **Tools** in the toolbar and choose **Pages as images**. You can pick all pages, the current page, or a list of pages, then PNG or JPEG and the resolution.
+
+![The Pages as images window with options for pages, format and resolution](https://pdf-editor.one/guides/img/pages-as-images.webp)
+
+## Want the photos inside the PDF instead?
+
+Converting a page gives you a picture of the whole page. If you want the original photos that are embedded in the PDF, at their full resolution, use [Extract images](https://pdf-editor.one/guides/extract-images-from-pdf/).
+
+## Frequently asked questions
+
+### How do I convert a PDF to JPG for free?
+
+Open **Tools → PDF to images** in Offline PDF Editor, drop in the PDF, choose **JPG**, and click **Convert**.
+
+### How do I convert only one page of a PDF to JPG?
+
+Type the page number in the **Pages** box before you click **Convert**, or open the PDF, go to that page and use **Tools → Pages as images → Current page**.
+
+### Which resolution should I choose?
+
+150 dpi for most uses, 300 dpi for printing, and 72 dpi for small previews.
+
+### Is the PDF uploaded to convert it?
+
+No. The pages are drawn and saved as images by your browser on your computer.
+
+### Can I convert the images back to a PDF?
+
+Yes. Use [Images to PDF](https://pdf-editor.one/guides/jpg-to-pdf/).
+
+---
+
+## How to redact a PDF for free, and check the text is really gone
+
+Source: https://pdf-editor.one/guides/redact-pdf/
+Updated: 2026-12-16
+
+> Open the PDF in Offline PDF Editor, click Redact, drag boxes over what must go, and click Apply redactions. The text, images and drawings under the boxes are deleted from the file itself. Then search for a word you removed: if there are no matches, it is gone.
+
+Redacting means removing information from a document before you share it: a client's name, an account number, a salary, a medical detail. Done properly, the information is no longer in the file. Done badly, it is still there under a black rectangle, and anyone can copy it out.
+
+## Why a black box is not a redaction
+
+Many people "redact" by drawing a black shape over the text, or by highlighting it in black. The page looks right, but the words are still stored in the PDF. Anyone who receives the file can:
+
+- select the hidden area and copy the text into an email,
+- search the document for a name and find it,
+- open the file in another program and move the box away.
+
+Leaked documents with "redacted" text that could be copied out have embarrassed law firms, companies and governments. A real redaction tool deletes the content underneath and only then draws the box.
+
+> Offline PDF Editor deletes the text, images and drawings under each box from the file itself. Everything outside the boxes stays real, selectable text.
+
+## Why redact offline?
+
+Documents that need redacting are, almost by definition, the ones you should not upload. Offline PDF Editor runs inside Chrome on your own computer, so the unredacted original never goes to a website.
+
+Install Offline PDF Editor (free) from the Chrome Web Store: https://chromewebstore.google.com/detail/offline-pdf-editor/ifoemnoigkcnnlfmkcfkckmjgaokehho
+
+## Step 1: Open the PDF
+
+Click the Offline PDF Editor icon in Chrome and click **Open a PDF**, or drag the file onto the page.
+
+## Step 2: Switch on redaction mode
+
+Click **Redact** in the toolbar. A dark bar appears at the top to remind you that you are in redaction mode.
+
+## Step 3: Drag boxes over everything that must go
+
+Drag a box over each piece of information you want removed. You can draw as many boxes as you like, on any page. To remove a box, click the small × on its corner, or click **Clear boxes** to start again.
+
+![Redaction mode with a box drawn over a bank account number in a contract](https://pdf-editor.one/guides/img/redact-mark.webp)
+
+Take your time here. Check every page for repeats of the same name or number, including headers, footers and signature blocks. The search box at the top right helps you find every occurrence.
+
+## Step 4: Apply the redactions
+
+Click **Apply redactions**. The content under the boxes is deleted from the document and replaced with solid black areas.
+
+![The contract after redaction, with a solid black bar where the account number was](https://pdf-editor.one/guides/img/redact-applied.webp)
+
+Made a mistake? Click **Undo** in the Tools panel. Undo is available until you close the document.
+
+## Step 5: Check it worked
+
+Type a word or number you removed into the search box. You should see **No matches**.
+
+![Searching the redacted contract for part of the account number finds no matches](https://pdf-editor.one/guides/img/redact-search-check.webp)
+
+You can also try to select the black area with your mouse and copy it. Nothing comes out, because there is nothing left there.
+
+## Step 6: Save the redacted copy
+
+Click **Save**. The file is saved as a new PDF with "-redacted" added to its name, so your original stays untouched on your computer. Share the redacted copy, never the original.
+
+## Don't forget the hidden details
+
+A PDF can carry information you can't see on the page, such as the author's name, the title of an earlier draft, or the software and dates it was made with. These details can quote exactly what you redacted, so Offline PDF Editor clears the document properties and hidden metadata whenever it applies redactions.
+
+If you share other sensitive files that don't need redacting, you can remove the same details by hand: open **Tools**, choose **Document properties** and click **Remove all properties**. The guide on [removing PDF metadata](https://pdf-editor.one/guides/remove-pdf-metadata/) explains how.
+
+## Redacting scanned documents
+
+A scanned page is a picture of text. Drawing a redaction box over it removes the part of the picture under the box, so the redaction works the same way. If you ran OCR on the scan before, the invisible text layer under the box is removed too.
+
+## Frequently asked questions
+
+### Can redacted text be recovered?
+
+Not from the redacted copy. The text, images and drawings under each box are deleted from the file, not hidden. Keep the original somewhere safe if you might need it later, because the redacted copy cannot be turned back.
+
+### Can I redact images and signatures too?
+
+Yes. Text under the box is removed, the covered part of photos and scans is wiped, and drawings such as a signature are removed when the box covers them completely. Draw the box a little larger than the signature to be safe.
+
+### Is it free to redact a PDF this way?
+
+Yes. Redaction is part of the free extension, with no limit on files or pages and no watermark.
+
+### Do I need Adobe Acrobat Pro to redact a PDF?
+
+No. Offline PDF Editor does true redaction for free in Chrome. See how it [compares with Acrobat](https://pdf-editor.one/alternatives/adobe-acrobat-alternative/).
+
+### Does the redaction work in Chrome's built-in PDF viewer?
+
+Chrome's own viewer can't redact. Open the file in Offline PDF Editor instead, or make it your default PDF viewer from its start screen.
+
+---
+
+## How to remove hidden metadata from a PDF
+
+Source: https://pdf-editor.one/guides/remove-pdf-metadata/
+Updated: 2026-12-16
+
+> Open the PDF in Offline PDF Editor and choose Tools → Document properties. You see the hidden details stored in the file, such as the author, title, subject and the software it was made with. Click Remove all properties, then Save.
+
+Every PDF carries a small label you don't see on the page. It can include the author's full name, the document's working title, keywords, the program that created it, and when it was created and changed. When you share the file, the label goes with it.
+
+Usually that's harmless. Sometimes it isn't: a "final" contract whose title still says "Draft 7 with client B's terms", a CV that shows a previous employer's software, or an anonymous report with the author's name in it.
+
+Offline PDF Editor shows you that hidden information and removes it, inside Chrome on your own computer.
+
+Install Offline PDF Editor (free) from the Chrome Web Store: https://chromewebstore.google.com/detail/offline-pdf-editor/ifoemnoigkcnnlfmkcfkckmjgaokehho
+
+## Step 1: Open the PDF
+
+Click the Offline PDF Editor icon in Chrome and open the PDF, or drag it onto the page.
+
+## Step 2: Look at the document properties
+
+Click **Tools** in the toolbar, then **Document properties**. The window lists everything stored in the file:
+
+![Document properties showing the title, author, subject, keywords, software and dates of a contract](https://pdf-editor.one/guides/img/metadata.webp)
+
+| Property | What it can reveal |
+|---|---|
+| **Title** | Working titles, earlier versions, client names |
+| **Author** | Your name, or a colleague's |
+| **Subject** and **Keywords** | Internal notes and labels |
+| **Created with** and **Produced by** | Software, sometimes the version or company |
+| **Created** and **Modified** | When the document was really made or changed |
+
+## Step 3: Remove them
+
+Click **Remove all properties**. This also clears the hidden XMP metadata block that some programs add, even when the visible properties are empty.
+
+## Step 4: Save
+
+Click **Save** and share the new copy. Open **Document properties** on the saved file to check: it should say no properties are stored.
+
+## Other places a PDF can leak information
+
+Metadata is one source. Before sharing a sensitive file, also think about:
+
+- **Text that is covered but not removed.** Black boxes drawn on top don't delete the text under them. Use [real redaction](https://pdf-editor.one/guides/redact-pdf/), which also clears the document properties.
+- **Leftover objects.** Edited files can keep old, unused content. **Tools → Clean up** removes unused objects and font data.
+- **Comments and highlights.** Check them before you send the file.
+
+## Remove metadata from many files
+
+On the **Tools** page, the **Compress** tool has a checkbox **Also remove metadata (title, author, XMP)**, so you can shrink and clean a file in one step.
+
+## Frequently asked questions
+
+### What is PDF metadata?
+
+Information stored inside the file about the document: title, author, subject, keywords, the creating software and the creation and modification dates.
+
+### How do I see the metadata of a PDF?
+
+Open it in Offline PDF Editor and choose **Tools → Document properties**.
+
+### Does removing metadata change how the PDF looks?
+
+No. Only the hidden properties are removed. The pages stay exactly the same.
+
+### Is the PDF uploaded?
+
+No. The properties are read and removed by your browser on your computer.
+
+### Is removing metadata enough to anonymise a document?
+
+Not always. Names can also appear in the text, headers, footers, comments and images. Check those and [redact](https://pdf-editor.one/guides/redact-pdf/) what needs to go.
+
+---
+
+## How to remove a password from a PDF (when you know it)
+
+Source: https://pdf-editor.one/guides/remove-pdf-password/
+Updated: 2026-12-16
+
+> Open the PDF in Offline PDF Editor and enter its password. Then choose Tools → Password protection, click Remove, and click Save. The saved copy opens without a password. You need to know the password: this is not a way to break into files.
+
+Banks, phone companies and payroll systems often send statements as password-protected PDFs. That's sensible in transit, but annoying when you file them away, merge them, or open them every month. If you know the password, you can save a copy without it.
+
+Offline PDF Editor does this in Chrome on your own computer. The password is checked locally and the document is never uploaded, which matters because these are usually financial documents.
+
+> You need the password. Offline PDF Editor does not crack or bypass passwords on files you can't open.
+
+Install Offline PDF Editor (free) from the Chrome Web Store: https://chromewebstore.google.com/detail/offline-pdf-editor/ifoemnoigkcnnlfmkcfkckmjgaokehho
+
+## Step 1: Open the protected PDF
+
+Click the Offline PDF Editor icon in Chrome and open the PDF, or drag it onto the page. A window asks for the password.
+
+![The Password required window asking for the password of a protected PDF](https://pdf-editor.one/guides/img/unlock-password.webp)
+
+Type the password and click **Open**. The password is checked on your device only.
+
+## Step 2: Open Password protection
+
+Click **Tools** in the toolbar, then **Password protection**. A note says that the file was opened with a password and that it is kept when you save.
+
+## Step 3: Click Remove
+
+Click **Remove** next to that note. A message confirms that the password will be removed when you save.
+
+![The Password protection window with the Remove button for the existing password](https://pdf-editor.one/guides/img/unlock-remove.webp)
+
+## Step 4: Save the unlocked copy
+
+Click **Save**. The new PDF opens in any reader without a password. Your original protected file is still where it was.
+
+## Change the password instead
+
+In step 3, type a new password twice instead of clicking **Remove**, and click **Change password**. The file is saved with the new password and AES-256 encryption. See [how to password protect a PDF](https://pdf-editor.one/guides/password-protect-pdf/).
+
+## PDFs that open but can't be printed or copied
+
+Some PDFs open without a password but block printing or copying. If you're allowed to print the document, open it in Offline PDF Editor, choose **Tools → Password protection**, click **Remove** and save. Only do this for documents you have the right to use that way.
+
+## Keep unlocked copies safe
+
+The password was there for a reason. Once it's gone, anyone with the file can read it. Keep unlocked statements in an encrypted folder or a password-protected drive, and don't email them without protection.
+
+## Frequently asked questions
+
+### How do I remove a password from a PDF for free?
+
+Open the PDF in Offline PDF Editor with its password, choose **Tools → Password protection → Remove**, then **Save**.
+
+### Can I remove a PDF password if I don't know it?
+
+No. Offline PDF Editor only removes passwords you can enter. If you've lost the password to your own document, ask whoever sent it for a new copy.
+
+### Is it legal to remove a PDF password?
+
+Removing a password from your own document, or one you are allowed to open, is normally fine. Don't remove protection from documents you don't have the right to use.
+
+### Is my password or PDF sent anywhere?
+
+No. Both stay on your computer. The extension works with no internet connection.
+
+### Does this work with bank statement PDFs?
+
+Yes, if they use standard PDF passwords, which almost all do.
+
+---
+
+## How to rearrange pages in a PDF for free
+
+Source: https://pdf-editor.one/guides/reorder-pdf-pages/
+Updated: 2026-12-16
+
+> Open the PDF in Offline PDF Editor and choose Tools → Organise pages. Drag the page thumbnails into the order you want, rotate or delete pages if needed, click Apply, then Save.
+
+Scanners feed pages in the wrong order, merged files end up with the appendix first, and someone always sends page 3 separately. Reordering fixes it in a few drags.
+
+Offline PDF Editor rearranges PDF pages inside Chrome on your own computer.
+
+Install Offline PDF Editor (free) from the Chrome Web Store: https://chromewebstore.google.com/detail/offline-pdf-editor/ifoemnoigkcnnlfmkcfkckmjgaokehho
+
+## Step 1: Open the PDF
+
+Click the Offline PDF Editor icon in Chrome and open the PDF, or drag it onto the page.
+
+## Step 2: Open Organise pages
+
+Click **Tools** in the toolbar, then **Organise pages**. Every page appears as a thumbnail.
+
+![Organise pages showing five pages of a contract as thumbnails](https://pdf-editor.one/guides/img/organize-pages.webp)
+
+## Step 3: Drag pages into order
+
+Drag a thumbnail and drop it where it belongs. The other pages move aside. While you're here, hover a page to **rotate** it or **delete** it.
+
+## Step 4: Apply and save
+
+Click **Apply** to update the document, check it in the viewer, then click **Save**. If something went wrong, click **Undo** in the Tools panel.
+
+## Reorder pages from several PDFs
+
+On the **Tools** page, open **Merge & organise** and add all the files. Their pages appear together and you can drag pages between files freely. Then click **Download PDF**. See [how to merge PDFs](https://pdf-editor.one/guides/merge-pdf-without-uploading/).
+
+## Common fixes
+
+- **Double-sided scan with all fronts first, then all backs?** Drag each back page after its front. For long documents, [split](https://pdf-editor.one/guides/split-pdf/) into single pages and use **Merge & organise** to put them together in order.
+- **Pages upside down?** Rotate them in the same view; see [how to rotate a PDF](https://pdf-editor.one/guides/rotate-pdf/).
+- **Extra blank pages?** Delete them while you're reordering.
+
+## Frequently asked questions
+
+### How do I change the order of pages in a PDF?
+
+Open **Tools → Organise pages** in Offline PDF Editor, drag the pages into order, click **Apply**, then **Save**.
+
+### Can I move a page to the start or end?
+
+Yes. Drag its thumbnail to the first or last position.
+
+### Can I rearrange pages without Adobe Acrobat?
+
+Yes. Offline PDF Editor does it for free in Chrome.
+
+### Is my PDF uploaded to reorder it?
+
+No. Everything happens in your browser on your computer.
+
+### Is there a page limit?
+
+No set limit. Very long documents just take a little longer to show their thumbnails.
+
+---
+
+## How to rotate a PDF and save it
+
+Source: https://pdf-editor.one/guides/rotate-pdf/
+Updated: 2026-12-16
+
+> Open the PDF in Offline PDF Editor and click Tools. Use Left or Right under Current page to turn one page, or Rotate all pages to turn every page 90°. Then click Save. The rotation is stored in the file, so it opens the right way up everywhere.
+
+Sideways scans and upside-down pages are common, and most PDF viewers can turn the view. The catch is that the next person who opens the file sees it sideways again. To fix it for good, the rotation has to be saved in the PDF.
+
+Offline PDF Editor rotates pages and saves them that way, inside Chrome on your own computer.
+
+Install Offline PDF Editor (free) from the Chrome Web Store: https://chromewebstore.google.com/detail/offline-pdf-editor/ifoemnoigkcnnlfmkcfkckmjgaokehho
+
+## Rotate one page
+
+1. Click the Offline PDF Editor icon in Chrome and open the PDF.
+2. Go to the page. Click the sidebar button at the top left for thumbnails.
+3. Click **Tools** in the toolbar.
+4. Under **Current page**, click **Left** or **Right**. Each click turns the page 90°; click twice for 180°.
+
+![The Tools panel with Left, Right and Delete buttons for the current page](https://pdf-editor.one/guides/img/rotate-delete-page.webp)
+
+## Rotate all pages
+
+Click **Tools**, then **Rotate all pages**. Every page turns 90° to the right. Click again to keep turning.
+
+## Rotate several pages
+
+Choose **Tools → Organise pages**, hover each page that needs turning and use its rotate button, then click **Apply**.
+
+![Organise pages showing all pages as thumbnails](https://pdf-editor.one/guides/img/organize-pages.webp)
+
+## Save
+
+Click **Save**. Chrome saves the rotated PDF as a new download. It opens the right way up in any PDF reader.
+
+> The round arrow in the top toolbar, next to the zoom, only turns your view. It doesn't change the file. Use the **Tools** panel to rotate pages for good.
+
+## Rotate pages from several files
+
+On the **Tools** page, **Merge & organise** shows all pages of the files you add. Select pages and use the **Rotate** buttons, then **Download PDF**.
+
+## Frequently asked questions
+
+### How do I rotate a PDF and save it permanently?
+
+Use **Tools → Left/Right** for one page or **Tools → Rotate all pages**, then click **Save**. The rotation is stored in the file.
+
+### Why does my PDF go back to sideways after I rotate it?
+
+You probably rotated the view, not the page. Rotate it in the Tools panel and save a new copy.
+
+### Can I rotate just one page of a PDF?
+
+Yes. Go to that page and use **Left** or **Right** under Current page in the Tools panel.
+
+### Does rotating reduce the quality?
+
+No. Rotation only changes how the page is turned. Text stays text and images aren't re-encoded.
+
+### Is my PDF uploaded?
+
+No. The pages are rotated by your browser on your computer.
+
+---
+
+## How to sign a PDF for free in Chrome
+
+Source: https://pdf-editor.one/guides/sign-pdf/
+Updated: 2026-12-16
+
+> Open the PDF in Offline PDF Editor, click Sign, then draw or type your signature and click Insert. Drag it onto the signature line, resize it from the corners, and click Save. Your signature is kept on your computer for next time, never online.
+
+Printing a document, signing it with a pen and scanning it back in takes ten minutes and a printer. Signing it in your browser takes about thirty seconds.
+
+Offline PDF Editor lets you add your signature to any PDF in Chrome. Your signature image is stored only on your computer, so it isn't sitting in someone's cloud account waiting to be reused.
+
+Install Offline PDF Editor (free) from the Chrome Web Store: https://chromewebstore.google.com/detail/offline-pdf-editor/ifoemnoigkcnnlfmkcfkckmjgaokehho
+
+## Step 1: Open the PDF
+
+Click the Offline PDF Editor icon in Chrome and open the document, or drag it onto the page. Scroll to the page with the signature line.
+
+## Step 2: Click Sign
+
+Click **Sign** in the toolbar. The signature window opens with three tabs:
+
+- **Draw**: sign with your mouse, trackpad, touchscreen or stylus.
+- **Type**: type your name and pick a handwriting-style font.
+- **Saved**: reuse a signature you kept from last time.
+
+![The Add a signature window with a signature drawn in dark blue](https://pdf-editor.one/guides/img/sign-draw.webp)
+
+## Step 3: Create your signature
+
+Draw or type your signature. Pick a **Colour** if you like; dark blue looks most like a pen. Click **Clear** to try again.
+
+Leave **Keep on this device for next time** ticked if you want to reuse it. The signature is saved in Chrome's storage on your computer only.
+
+Click **Insert**.
+
+## Step 4: Place and resize it
+
+The signature appears on the page. Drag it onto the signature line, and drag its corners to make it bigger or smaller. To remove it, select it and click the bin icon.
+
+![The signature placed above the signature line of a contract, with resize handles](https://pdf-editor.one/guides/img/sign-placed.webp)
+
+## Step 5: Add the date and your name
+
+Click **Add text** in the toolbar, click next to the signature, and type the date or your printed name. If the PDF has form fields for these, just click the field and type; see [how to fill in a PDF form](https://pdf-editor.one/guides/fill-pdf-form/).
+
+## Step 6: Save
+
+Click **Save**. Chrome saves the signed PDF as a new download. Send that file back.
+
+## Is a signature added this way legally valid?
+
+For many everyday documents, such as tenancy forms, permission slips, quotes and HR forms, an image of your signature is accepted as an electronic signature. Rules depend on the country and the type of document, and some documents need a certified digital signature or a witness. If you're unsure, ask the person who sent you the document what they accept.
+
+Offline PDF Editor adds a visible signature image. It does not add a certificate-based digital signature.
+
+## Tips
+
+- **Sign on a phone or tablet?** The extension runs in desktop Chrome. On a Chromebook with a touchscreen you can draw with your finger or a stylus.
+- **Several pages to initial?** Insert your signature once per page from the **Saved** tab.
+- **Sending it to several people?** Save the signed copy once and send that file, so everyone gets the same version.
+
+## Frequently asked questions
+
+### How do I sign a PDF without printing it?
+
+Open it in Offline PDF Editor, click **Sign**, draw or type your signature, place it on the line and save. No printer or scanner needed.
+
+### Is it free to sign PDFs?
+
+Yes. There is no limit on documents or signatures, and no account.
+
+### Where is my saved signature stored?
+
+Only in Chrome's storage on your computer. It is never uploaded. You can delete it from the **Saved** tab at any time.
+
+### Can I sign a PDF on a Mac?
+
+Yes. Offline PDF Editor runs in Chrome on macOS, Windows, Linux and ChromeOS. A trackpad works well for drawing.
+
+### Can I type my signature instead of drawing it?
+
+Yes. Use the **Type** tab, type your name and pick a handwriting-style font.
+
+---
+
+## How to split a PDF into separate files for free
+
+Source: https://pdf-editor.one/guides/split-pdf/
+Updated: 2026-12-16
+
+> Open the Offline PDF Editor Tools page, choose Split, and drop in your PDF. Pick one file per page, a new file every N pages, or custom ranges such as 1-3, 4-6, 7-. Click Split and the parts download together as a ZIP.
+
+You scanned twenty invoices into one PDF. Your bank statement covers a year but you need one month. A course pack has ten chapters and you want each on its own. All of these are a split.
+
+Offline PDF Editor splits PDFs inside Chrome on your own computer. No upload, no page limit, no waiting in a queue.
+
+Install Offline PDF Editor (free) from the Chrome Web Store: https://chromewebstore.google.com/detail/offline-pdf-editor/ifoemnoigkcnnlfmkcfkckmjgaokehho
+
+## Step 1: Open the Split tool
+
+Click the Offline PDF Editor icon in Chrome, click **Tools** on the start screen, then choose **Split** in the left menu.
+
+## Step 2: Add your PDF
+
+Drop the PDF onto the drop area, or click it to choose the file. The tool shows how many pages the document has.
+
+![Split a PDF with a five-page contract loaded and the split options shown](https://pdf-editor.one/guides/img/split.webp)
+
+## Step 3: Choose how to split
+
+| Option | Example | Result |
+|---|---|---|
+| **One file per page** | 12-page PDF | 12 single-page PDFs |
+| **A new file every N pages** | N = 2 on a 12-page PDF | 6 PDFs of 2 pages each |
+| **Custom ranges, one file each** | `1-3, 4-6, 7-` | 3 PDFs; `7-` means page 7 to the end |
+| **Extract these pages into one file** | `1, 3, 5-7` | 1 PDF with pages 1, 3, 5, 6 and 7 |
+
+## Step 4: Click Split
+
+Click **Split**. If the result is more than one file, they download together as a ZIP, named after your PDF with "-part001", "-part002" and so on. Your original file is not changed.
+
+## Split the PDF you have open
+
+If the document is already open in the editor:
+
+1. Click **Tools** in the toolbar.
+2. Choose **Split** in the Pages section.
+3. Pick the split option and click **Split and download**.
+
+## Tips
+
+- **Splitting scanned invoices or receipts?** Use **A new file every N pages** if each one has the same number of pages, or **Custom ranges** if they differ.
+- **Need only a few pages?** [Extract pages](https://pdf-editor.one/guides/extract-pages-from-pdf/) is quicker: click the pages you want and download them as one PDF.
+- **Got the parts in the wrong order?** [Merge](https://pdf-editor.one/guides/merge-pdf-without-uploading/) them back and reorder the pages.
+
+## Why split PDFs offline?
+
+The PDFs people split are often long records: bank statements, scanned paperwork, HR files. Uploading the whole thing to a website to get one part out gives away far more than you need to. Offline PDF Editor does the work on your computer, so nothing leaves it.
+
+## Frequently asked questions
+
+### How do I split a PDF into single pages?
+
+Open **Tools → Split**, drop in the PDF, choose **One file per page**, and click **Split**. You get a ZIP with one PDF per page.
+
+### How do I split a PDF by page ranges?
+
+Choose **Custom ranges, one file each** and type the ranges separated by commas, such as `1-3, 4-6, 7-`.
+
+### Is there a page limit?
+
+No. There is no server, so there are no upload or page limits. Very large files are limited only by your computer's memory.
+
+### Can I split a password-protected PDF?
+
+Yes, if you know the password. Open it in the editor, enter the password, and use **Tools → Split**.
+
+### Is splitting PDFs free?
+
+Yes, with no account, no watermark and no daily limit.
+
+---
+
+## A free Smallpdf alternative that keeps your PDFs on your computer
+
+Source: https://pdf-editor.one/alternatives/smallpdf-alternative/
+Facts checked: 2026-12-16
+
+> Smallpdf is a polished online PDF suite, but its free plan has daily download limits and your files are uploaded to its servers. Offline PDF Editor does the everyday jobs (edit, sign, merge, split, compress, protect, redact) inside Chrome on your own computer, free and without limits.
+
+Smallpdf is one of the best-known PDF websites. It's easy to use and covers a lot of ground. Two things send people looking for an alternative: the free plan's limits, and the fact that every file has to be uploaded.
+
+## The short version
+
+| | Smallpdf | Offline PDF Editor |
+|---|---|---|
+| Where your PDF is processed | On Smallpdf's servers (you upload it) | In Chrome on your computer |
+| Works with no internet | No | Yes |
+| Free plan | Daily download limits on many tools, such as merge, split, edit, protect and unlock | Every tool, no limits |
+| Paid plan | Pro subscription, with a 7-day free trial | None. Everything is free |
+| Account | Needed for some features, such as sharing | Never |
+| Convert to and from Word, Excel, PowerPoint | Yes | No |
+| Runs on | Any browser, plus mobile apps | Desktop Chrome on Windows, Mac, Linux, ChromeOS |
+
+Facts about Smallpdf come from its own pricing pages; see the note at the end of this page.
+
+## Why people switch
+
+**The daily limit.** On Smallpdf's free plan, tools like Merge, Split, Rotate, Edit, Protect and Unlock have a daily download limit. If you work with PDFs every day, you hit it, and the next step is a subscription.
+
+**Uploading.** Smallpdf works on its servers, so each file you process is sent there first. Smallpdf describes its security measures, but for contracts, payslips, IDs and medical letters many people would rather the file never left their computer. Some employers don't allow it at all.
+
+## What Offline PDF Editor does instead
+
+Offline PDF Editor is a free Chrome extension. The editor runs entirely inside your browser, so your files stay on your computer, and it works with Wi-Fi switched off. A counter at the top of the editor shows how many requests have left your device: zero.
+
+It covers the jobs people most often use Smallpdf for:
+
+- [Edit the existing text](https://pdf-editor.one/guides/edit-pdf-text/) of a PDF
+- [Sign](https://pdf-editor.one/guides/sign-pdf/) and [fill in forms](https://pdf-editor.one/guides/fill-pdf-form/)
+- [Merge](https://pdf-editor.one/guides/merge-pdf-without-uploading/), [split](https://pdf-editor.one/guides/split-pdf/), [delete](https://pdf-editor.one/guides/delete-pages-from-pdf/), [reorder](https://pdf-editor.one/guides/reorder-pdf-pages/) and [rotate](https://pdf-editor.one/guides/rotate-pdf/) pages
+- [Compress](https://pdf-editor.one/guides/compress-pdf/), with batch compression for many files
+- [Password-protect](https://pdf-editor.one/guides/password-protect-pdf/) with AES-256, or [remove a password](https://pdf-editor.one/guides/remove-pdf-password/) you know
+- [Redact](https://pdf-editor.one/guides/redact-pdf/) so the text is really deleted
+- [OCR](https://pdf-editor.one/guides/ocr-pdf/) scanned pages (English), [PDF to JPG](https://pdf-editor.one/guides/pdf-to-jpg/) and [JPG to PDF](https://pdf-editor.one/guides/jpg-to-pdf/)
+
+Install Offline PDF Editor (free) from the Chrome Web Store: https://chromewebstore.google.com/detail/offline-pdf-editor/ifoemnoigkcnnlfmkcfkckmjgaokehho
+
+## When Smallpdf is the better choice
+
+Be fair to it: Smallpdf is the better fit if you need to **convert PDFs to Word, Excel or PowerPoint**, work on a **phone**, use **e-signature workflows** that send documents to other people, or share files through a cloud workspace. Offline PDF Editor doesn't do those things.
+
+If your work is editing, organising, compressing and protecting PDFs, especially sensitive ones, Offline PDF Editor does it for free without the upload.
+
+## How to switch
+
+1. Install Offline PDF Editor from the Chrome Web Store.
+2. Click its icon, then open or drag in a PDF.
+3. Use the toolbar for editing and the **Tools** page for merging, splitting, compressing and converting.
+
+The [complete walkthrough](https://pdf-editor.one/guides/edit-pdf-offline/) shows each step.
+
+## Frequently asked questions
+
+### Is there a free Smallpdf alternative without limits?
+
+Yes. Offline PDF Editor is free with no daily limits, no account and no watermark. It runs in Chrome on your computer.
+
+### Does Offline PDF Editor upload my files like Smallpdf?
+
+No. It has no server. Files are opened, changed and saved by your browser, and it works offline.
+
+### Can Offline PDF Editor convert PDF to Word?
+
+Not yet. For Word, Excel or PowerPoint conversion you still need a converter.
+
+### Does it work on Mac?
+
+Yes, in Chrome on macOS, as well as Windows, Linux and ChromeOS.
+
+---
+Smallpdf is a trademark of its owner. Offline PDF Editor is not affiliated with Smallpdf. Facts about Smallpdf were checked on 2026-12-16 from: Smallpdf pricing (https://smallpdf.com/pricing), Smallpdf free vs Pro (https://smallpdf.com/blog/smallpdf-free-vs-pro-plan-comparison).
+
+---
+
+## A free iLovePDF alternative that works offline
+
+Source: https://pdf-editor.one/alternatives/ilovepdf-alternative/
+Facts checked: 2026-12-16
+
+> iLovePDF is a popular free PDF website, but your files are uploaded to its servers and the free plan limits how many files and how large a file you can use per task. Offline PDF Editor does the same core jobs in Chrome on your own computer, free, offline, and without those limits.
+
+iLovePDF has a simple, friendly tool for almost every PDF job, which is why so many people use it. It's also an online service: to merge, split or compress a file, you upload it first.
+
+## The short version
+
+| | iLovePDF (free) | Offline PDF Editor |
+|---|---|---|
+| Where your PDF is processed | On iLovePDF's servers (you upload it) | In Chrome on your computer |
+| What happens to your file | Deleted automatically after 2 hours, iLovePDF says | It never leaves your computer |
+| Works with no internet | No | Yes |
+| Limits on the free plan | Per-task limits on files and size, for example 1 file per Split task and 2 per Compress task | None |
+| Ads | Free plan has ads (Premium is ad-free) | No ads |
+| Paid plan | Premium: US$5 a month billed yearly, or US$9 monthly | None. Everything is free |
+| Convert to and from Office formats | Yes | No |
+| Runs on | Any browser; desktop and mobile apps | Desktop Chrome on Windows, Mac, Linux, ChromeOS |
+
+Facts about iLovePDF come from its own website; see the note at the end of this page.
+
+## Why people switch
+
+**Uploading sensitive files.** iLovePDF processes files on its servers and says it deletes uploads automatically after two hours. That's a reasonable policy, but the file has still left your computer. For bank statements, IDs, HR files or client documents, many people and many employers prefer that it doesn't.
+
+**Free plan limits.** The free plan caps how many files and how many megabytes each task can handle. Batch jobs like compressing a folder of scans push you toward Premium.
+
+## What Offline PDF Editor does instead
+
+Offline PDF Editor is a free Chrome extension that does the work on your own computer. No upload, no account, no ads, and it keeps working with Wi-Fi switched off.
+
+| iLovePDF tool | In Offline PDF Editor |
+|---|---|
+| Merge PDF | [Merge & organise](https://pdf-editor.one/guides/merge-pdf-without-uploading/) |
+| Split PDF | [Split](https://pdf-editor.one/guides/split-pdf/) and [Extract pages](https://pdf-editor.one/guides/extract-pages-from-pdf/) |
+| Compress PDF | [Compress](https://pdf-editor.one/guides/compress-pdf/), plus Batch for many files |
+| Edit PDF | [Edit text](https://pdf-editor.one/guides/edit-pdf-text/), [highlight, add text and images](https://pdf-editor.one/guides/highlight-pdf/) |
+| Sign PDF | [Sign](https://pdf-editor.one/guides/sign-pdf/) |
+| Protect / Unlock PDF | [Password protection](https://pdf-editor.one/guides/password-protect-pdf/), [remove a password](https://pdf-editor.one/guides/remove-pdf-password/) |
+| Redact PDF | [Redact](https://pdf-editor.one/guides/redact-pdf/) |
+| OCR PDF | [OCR](https://pdf-editor.one/guides/ocr-pdf/) (English) |
+| PDF to JPG / JPG to PDF | [PDF to JPG](https://pdf-editor.one/guides/pdf-to-jpg/), [JPG to PDF](https://pdf-editor.one/guides/jpg-to-pdf/) |
+| Rotate, organise | [Rotate](https://pdf-editor.one/guides/rotate-pdf/), [reorder](https://pdf-editor.one/guides/reorder-pdf-pages/), [delete pages](https://pdf-editor.one/guides/delete-pages-from-pdf/) |
+
+Install Offline PDF Editor (free) from the Chrome Web Store: https://chromewebstore.google.com/detail/offline-pdf-editor/ifoemnoigkcnnlfmkcfkckmjgaokehho
+
+## When iLovePDF is the better choice
+
+iLovePDF is the better pick if you need **Word, Excel or PowerPoint conversion**, **HTML to PDF**, **translation or AI summaries**, a **phone app**, or **signature requests** sent to other people. Offline PDF Editor doesn't do those.
+
+For the everyday jobs on documents that shouldn't leave your computer, Offline PDF Editor does them free and offline.
+
+## Frequently asked questions
+
+### Is there an iLovePDF alternative that doesn't upload files?
+
+Yes. Offline PDF Editor runs inside Chrome on your computer. Your PDFs are never uploaded, and it works without an internet connection.
+
+### Is Offline PDF Editor free like iLovePDF?
+
+Yes, and every tool is free with no per-task limits, no ads and no account.
+
+### How long does iLovePDF keep my files?
+
+iLovePDF says uploaded files are deleted automatically after two hours. With Offline PDF Editor there is nothing to delete, because nothing is uploaded.
+
+### Can I merge many PDFs at once?
+
+Yes. Drop as many files as you like into **Merge & organise**. There is no set limit.
+
+---
+iLovePDF is a trademark of its owner. Offline PDF Editor is not affiliated with iLovePDF. Facts about iLovePDF were checked on 2026-12-16 from: iLovePDF pricing (https://www.ilovepdf.com/pricing), iLovePDF on file deletion (https://www.ilovepdf.com/blog/delete-file-from-ilovepdf).
+
+---
+
+## A free Adobe Acrobat alternative that runs in Chrome
+
+Source: https://pdf-editor.one/alternatives/adobe-acrobat-alternative/
+Facts checked: 2026-12-16
+
+> Adobe Acrobat is the most complete PDF software, sold as a subscription, and some tools such as redaction and comparing PDFs are only in Acrobat Pro. Offline PDF Editor covers the everyday jobs, including real redaction, for free in Chrome, with no subscription and no upload.
+
+Adobe Acrobat set the standard for PDFs, and Acrobat Pro can do almost anything with them. Most people only need a handful of those things, though, and paying a monthly subscription to fix a typo or black out an account number feels like a lot.
+
+## The short version
+
+| | Adobe Acrobat Standard / Pro | Offline PDF Editor |
+|---|---|---|
+| Price | Monthly or yearly subscription; prices vary by country | Free |
+| Edit existing text | Standard and Pro | Yes |
+| Redaction | Pro only | Yes |
+| Password protection | Standard and Pro | Yes, AES-256 |
+| Turn scans into searchable text | Listed for Pro | Yes (English OCR) |
+| Compare two versions | Pro only | Not yet (in development) |
+| Convert to and from Office formats | Yes | No |
+| Account | Adobe account | None |
+| Install | Desktop app | Chrome extension |
+
+Facts about Acrobat come from Adobe's pricing page; see the note at the end of this page.
+
+## What you can do without Acrobat
+
+Offline PDF Editor is a free Chrome extension that runs on your own computer. It covers the jobs most people open Acrobat for:
+
+- **[Edit the PDF's own text](https://pdf-editor.one/guides/edit-pdf-text/).** Click a line and retype it. The new text reuses the document's font when it has the letters.
+- **[Redact](https://pdf-editor.one/guides/redact-pdf/).** Text, images and drawings under the boxes are deleted from the file, the way Acrobat Pro's redaction works.
+- **[Sign](https://pdf-editor.one/guides/sign-pdf/) and [fill in forms](https://pdf-editor.one/guides/fill-pdf-form/).**
+- **[Merge](https://pdf-editor.one/guides/merge-pdf-without-uploading/), [split](https://pdf-editor.one/guides/split-pdf/), [extract](https://pdf-editor.one/guides/extract-pages-from-pdf/), [reorder](https://pdf-editor.one/guides/reorder-pdf-pages/) and [rotate](https://pdf-editor.one/guides/rotate-pdf/) pages.**
+- **[Compress](https://pdf-editor.one/guides/compress-pdf/)** while text stays sharp.
+- **[Password-protect](https://pdf-editor.one/guides/password-protect-pdf/)** with AES-256 and block copying or printing.
+- **[Make scans searchable](https://pdf-editor.one/guides/ocr-pdf/)** with OCR (English).
+- **[Remove hidden metadata](https://pdf-editor.one/guides/remove-pdf-metadata/).**
+
+Install Offline PDF Editor (free) from the Chrome Web Store: https://chromewebstore.google.com/detail/offline-pdf-editor/ifoemnoigkcnnlfmkcfkckmjgaokehho
+
+## Where your files go
+
+Acrobat is desktop software, but Adobe's online Acrobat tools and features such as sharing go through Adobe's cloud. Offline PDF Editor has no cloud at all: it works with no internet connection, and a counter in the editor shows that no request leaves your device.
+
+## When Acrobat is the better choice
+
+Acrobat is worth paying for if you need **certificate-based digital signatures**, **PDF/A and print-production checks**, **accessibility tagging**, **Office conversion**, **comparing documents today**, **advanced form authoring**, or company-wide document workflows. Offline PDF Editor doesn't try to replace all of that.
+
+If what you need is to edit, sign, redact, organise, compress and protect PDFs, you probably don't need the subscription.
+
+## Frequently asked questions
+
+### Is there a free alternative to Adobe Acrobat Pro?
+
+For everyday tasks, yes. Offline PDF Editor edits text, redacts, signs, merges, compresses, runs OCR and password-protects PDFs for free in Chrome.
+
+### Can I redact a PDF without Acrobat Pro?
+
+Yes. Offline PDF Editor's [redaction](https://pdf-editor.one/guides/redact-pdf/) deletes the content under each box from the file, and it's free.
+
+### Can I edit PDF text without Acrobat?
+
+Yes. Click **Edit text**, click a line and retype it. See [how to edit text in a PDF](https://pdf-editor.one/guides/edit-pdf-text/).
+
+### Is Offline PDF Editor made by Adobe?
+
+No. It's an independent product from Zorro Dev Labs and isn't affiliated with Adobe.
+
+---
+Adobe Acrobat is a trademark of its owner. Offline PDF Editor is not affiliated with Adobe Acrobat. Facts about Adobe Acrobat were checked on 2026-12-16 from: Adobe Acrobat pricing (https://www.adobe.com/acrobat/pricing.html).
+
+---
+
+## A free Sejda alternative with no hourly limits
+
+Source: https://pdf-editor.one/alternatives/sejda-alternative/
+Facts checked: 2026-12-16
+
+> Sejda's web editor is capable, but its free use has page and hourly limits and files are processed on its servers. Its desktop app works locally but is paid for full use. Offline PDF Editor works locally in Chrome and is completely free, with no page or hourly limits.
+
+Sejda is a well-made PDF editor that people like for its text editing. It comes in two forms: **Sejda Web**, where you upload documents to Sejda's servers, and **Sejda Desktop**, which processes documents on your own computer.
+
+## The short version
+
+| | Sejda | Offline PDF Editor |
+|---|---|---|
+| Where your PDF is processed | Web: on Sejda's servers. Desktop: on your computer | In Chrome on your computer |
+| Free use | Page and hourly limits, limited uploads, tool-specific limits | No limits |
+| Paid plans | Web Week Pass US$5; Desktop+Web Annual US$63 a year | None. Everything is free |
+| Account | Not needed for free use | Never |
+| Convert to and from Office formats | Yes | No |
+| Runs on | Any browser; desktop app (free with limits, or paid) | Desktop Chrome on Windows, Mac, Linux, ChromeOS |
+
+Facts about Sejda come from its pricing page; see the note at the end of this page.
+
+## Why people switch
+
+**The limits.** Sejda's free use has page and hourly limits. If you hit them in the middle of a job, you wait or pay.
+
+**Uploads on the web version.** Sejda Web processes documents on Sejda's servers. Sejda Desktop avoids that, and so does Offline PDF Editor, but Offline PDF Editor is free.
+
+## What Offline PDF Editor does instead
+
+Offline PDF Editor is a free Chrome extension. Like Sejda Desktop, it processes files on your computer. Unlike it, every tool is free with no page or hourly limits, and there's nothing to install beyond the extension.
+
+- [Edit the existing text](https://pdf-editor.one/guides/edit-pdf-text/), [highlight and add notes](https://pdf-editor.one/guides/highlight-pdf/)
+- [Sign](https://pdf-editor.one/guides/sign-pdf/) and [fill in forms](https://pdf-editor.one/guides/fill-pdf-form/)
+- [Merge](https://pdf-editor.one/guides/merge-pdf-without-uploading/), [split](https://pdf-editor.one/guides/split-pdf/), [extract](https://pdf-editor.one/guides/extract-pages-from-pdf/), [delete](https://pdf-editor.one/guides/delete-pages-from-pdf/) and [reorder](https://pdf-editor.one/guides/reorder-pdf-pages/) pages
+- [Compress](https://pdf-editor.one/guides/compress-pdf/), [OCR](https://pdf-editor.one/guides/ocr-pdf/) (English), [PDF to JPG](https://pdf-editor.one/guides/pdf-to-jpg/)
+- [Redact](https://pdf-editor.one/guides/redact-pdf/), [password-protect](https://pdf-editor.one/guides/password-protect-pdf/), [remove metadata](https://pdf-editor.one/guides/remove-pdf-metadata/)
+
+Install Offline PDF Editor (free) from the Chrome Web Store: https://chromewebstore.google.com/detail/offline-pdf-editor/ifoemnoigkcnnlfmkcfkckmjgaokehho
+
+## When Sejda is the better choice
+
+Sejda is the better pick if you need **Office conversion**, **OCR in languages other than English**, **HTML to PDF**, or you don't use Chrome. Its paid desktop app also works offline.
+
+If you want local processing for the everyday jobs without paying or counting pages, Offline PDF Editor is the simpler choice.
+
+## Frequently asked questions
+
+### Is there a free Sejda alternative without limits?
+
+Yes. Offline PDF Editor is free with no page or hourly limits, no account and no watermark.
+
+### Does Offline PDF Editor work offline like Sejda Desktop?
+
+Yes. It runs in Chrome on your computer and needs no internet connection.
+
+### Can I edit PDF text like in Sejda?
+
+Yes. Click **Edit text**, click a line and retype it. See [how to edit text in a PDF](https://pdf-editor.one/guides/edit-pdf-text/).
+
+### Do I need to install anything?
+
+Only the Chrome extension. It runs in Chrome on Windows, Mac, Linux and ChromeOS.
+
+---
+Sejda is a trademark of its owner. Offline PDF Editor is not affiliated with Sejda. Facts about Sejda were checked on 2026-12-16 from: Sejda pricing and FAQ (https://www.sejda.com/pricing).
+
+---
+
+## A free PDF24 alternative that works offline on any computer
+
+Source: https://pdf-editor.one/alternatives/pdf24-alternative/
+Facts checked: 2026-12-16
+
+> PDF24 is free and its desktop app, PDF24 Creator, works offline, but only on Windows. Its online tools upload your files and are funded by ads. Offline PDF Editor works offline in Chrome on Windows, Mac, Linux and Chromebooks, with no ads and no uploads.
+
+PDF24 is a generous free PDF toolbox from a German company. It comes in two forms: **PDF24 Tools**, a website that processes files on servers in the EU, and **PDF24 Creator**, a free desktop app that works offline. Both are good. The catch is that PDF24 Creator is for Windows only.
+
+## The short version
+
+| | PDF24 | Offline PDF Editor |
+|---|---|---|
+| Price | Free, funded by ads on its websites | Free, no ads |
+| Online tools | Files uploaded to EU servers, deleted one hour after processing, PDF24 says | No online processing at all |
+| Offline app | PDF24 Creator, Windows only | Chrome on Windows, Mac, Linux and ChromeOS |
+| Account | Not needed | Not needed |
+| Convert to and from Office formats | Yes | No |
+
+Facts about PDF24 come from its own FAQ; see the note at the end of this page.
+
+## Why people look for an alternative
+
+**They're on a Mac, Linux or a Chromebook.** PDF24's offline app runs on Windows. On other systems, PDF24 points you to its online tools, which means uploading.
+
+**They don't want to upload.** PDF24 says it deletes uploaded files one hour after processing and doesn't evaluate them. Still, some documents, and some company policies, mean the file shouldn't leave the computer at all. For business use with other people's personal data, PDF24 itself notes that a data processing agreement may be needed for the online tools.
+
+## What Offline PDF Editor does instead
+
+Offline PDF Editor is a free Chrome extension that works the way PDF24 Creator does, on your computer, but on every desktop system where Chrome runs:
+
+- [Edit text](https://pdf-editor.one/guides/edit-pdf-text/), [sign](https://pdf-editor.one/guides/sign-pdf/), [fill in forms](https://pdf-editor.one/guides/fill-pdf-form/), [highlight](https://pdf-editor.one/guides/highlight-pdf/)
+- [Merge](https://pdf-editor.one/guides/merge-pdf-without-uploading/), [split](https://pdf-editor.one/guides/split-pdf/), [extract](https://pdf-editor.one/guides/extract-pages-from-pdf/), [reorder](https://pdf-editor.one/guides/reorder-pdf-pages/), [rotate](https://pdf-editor.one/guides/rotate-pdf/) and [delete](https://pdf-editor.one/guides/delete-pages-from-pdf/) pages
+- [Compress](https://pdf-editor.one/guides/compress-pdf/), with batch compression
+- [OCR](https://pdf-editor.one/guides/ocr-pdf/) (English), [PDF to JPG](https://pdf-editor.one/guides/pdf-to-jpg/), [JPG to PDF](https://pdf-editor.one/guides/jpg-to-pdf/), [extract images](https://pdf-editor.one/guides/extract-images-from-pdf/)
+- [Redact](https://pdf-editor.one/guides/redact-pdf/), [password-protect](https://pdf-editor.one/guides/password-protect-pdf/), [remove a password](https://pdf-editor.one/guides/remove-pdf-password/), [remove metadata](https://pdf-editor.one/guides/remove-pdf-metadata/)
+
+Install Offline PDF Editor (free) from the Chrome Web Store: https://chromewebstore.google.com/detail/offline-pdf-editor/ifoemnoigkcnnlfmkcfkckmjgaokehho
+
+## When PDF24 is the better choice
+
+On **Windows**, PDF24 Creator is a strong free offline option, and it does things Offline PDF Editor doesn't: **Office conversion**, a **virtual PDF printer**, and more conversion formats. If you need those, use it.
+
+If you're on a Mac, Linux or a Chromebook, or you want an editor that never uploads and shows no ads, Offline PDF Editor fits.
+
+## Frequently asked questions
+
+### Is there a PDF24 alternative for Mac?
+
+Yes. Offline PDF Editor runs in Chrome on macOS and works offline, like PDF24 Creator does on Windows.
+
+### Does PDF24 upload my files?
+
+The online PDF24 Tools do: files go to its servers in the EU and, PDF24 says, are deleted one hour after processing. PDF24 Creator on Windows works locally.
+
+### Is Offline PDF Editor really free?
+
+Yes. Every tool is free, with no ads, no account and no limits.
+
+### Does it work on a Chromebook?
+
+Yes. It's a Chrome extension, so it runs on ChromeOS.
+
+---
+PDF24 is a trademark of its owner. Offline PDF Editor is not affiliated with PDF24. Facts about PDF24 were checked on 2026-12-16 from: PDF24 questions and answers (https://tools.pdf24.org/en/faq).

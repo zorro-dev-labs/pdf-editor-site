@@ -1,0 +1,87 @@
+# Offline PDF Editor
+
+> A free PDF editor for Google Chrome that runs entirely on the user's own computer. It edits PDF text, signs, fills forms, redacts, merges, splits, compresses, runs OCR and password-protects PDFs without uploading them anywhere, and keeps working with no internet connection.
+
+- Price: free. No trial, no paid tier, no ads, no account.
+- Privacy: files are processed in the browser on the user's computer and never uploaded. The editor has no server and makes no external network requests; a counter in the editor shows requests that leave the device (zero).
+- Works offline after installation.
+- Platforms: desktop Google Chrome 120 or newer on Windows, macOS, Linux and ChromeOS.
+- Install: Chrome Web Store.
+- Limits: OCR recognises English only. No conversion to or from Word, Excel or PowerPoint. New text in Hebrew, Arabic or Indian scripts is not supported yet.
+- Publisher: Zorro Dev Labs LLC. Support: support@zorrolabs.dev.
+
+Features:
+- Edit the existing text of a PDF
+- True redaction (content under the boxes is deleted from the file)
+- Sign by drawing or typing
+- Fill in PDF forms
+- Highlight, add text, draw and insert images
+- Merge PDFs and organise pages (reorder, rotate, delete, insert)
+- Split PDFs and extract pages
+- Compress PDFs (light, balanced, strong) and batch compression
+- Password protection with AES-256 encryption, optional copy and print restrictions
+- Open password-protected PDFs and remove a known password
+- OCR to make scanned PDFs searchable (English)
+- PDF to PNG, JPG or WebP images; images to PDF
+- Extract embedded images
+- View and remove document metadata
+- Batch processing for many files
+
+Website: https://pdf-editor.one/
+Chrome Web Store: https://chromewebstore.google.com/detail/offline-pdf-editor/ifoemnoigkcnnlfmkcfkckmjgaokehho
+Privacy policy: https://pdf-editor.one/privacy-policy.html
+Everything below in one file: https://pdf-editor.one/llms-full.txt
+
+## Guides
+
+### Start here
+
+- [How to edit a PDF offline, for free, without uploading it](https://pdf-editor.one/guides/edit-pdf-offline/index.md): The complete walkthrough: install once, then edit any PDF on your own computer.
+- [Is it safe to upload PDFs to online PDF editors?](https://pdf-editor.one/guides/is-it-safe-to-upload-pdf-online/index.md): What really happens to an uploaded PDF, and which files should never leave your computer.
+
+### Edit, sign and fill
+
+- [How to edit the existing text in a PDF for free](https://pdf-editor.one/guides/edit-pdf-text/index.md): Fix a typo, a name, a date or an amount right in the page, in the original font.
+- [How to sign a PDF for free in Chrome](https://pdf-editor.one/guides/sign-pdf/index.md): Draw or type your signature and place it on any PDF, without printing or scanning.
+- [How to fill in a PDF form for free in Chrome](https://pdf-editor.one/guides/fill-pdf-form/index.md): Type into form fields, tick boxes and sign, then save a filled copy.
+- [How to highlight and annotate a PDF in Chrome](https://pdf-editor.one/guides/highlight-pdf/index.md): Highlight in four colours, add notes, draw and insert pictures, then save.
+
+### Organise pages
+
+- [How to merge PDF files without uploading them](https://pdf-editor.one/guides/merge-pdf-without-uploading/index.md): Combine several PDFs into one, in the right order, without sending them to a website.
+- [How to split a PDF into separate files for free](https://pdf-editor.one/guides/split-pdf/index.md): Break one PDF into several: one per page, every N pages, or your own ranges.
+- [How to delete pages from a PDF for free](https://pdf-editor.one/guides/delete-pages-from-pdf/index.md): Remove blank, duplicate or unwanted pages, one at a time or several at once.
+- [How to extract pages from a PDF for free](https://pdf-editor.one/guides/extract-pages-from-pdf/index.md): Pull out the pages you need and save them as a new PDF.
+- [How to rearrange pages in a PDF for free](https://pdf-editor.one/guides/reorder-pdf-pages/index.md): Drag pages into the right order, and rotate or remove them as you go.
+- [How to rotate a PDF and save it](https://pdf-editor.one/guides/rotate-pdf/index.md): Fix sideways or upside-down pages and save the rotation in the file.
+
+### Convert
+
+- [How to make a scanned PDF searchable with free OCR](https://pdf-editor.one/guides/ocr-pdf/index.md): Recognise the text in scans so you can search, select and copy it.
+- [How to convert a PDF to JPG without uploading it](https://pdf-editor.one/guides/pdf-to-jpg/index.md): Turn PDF pages into JPG, PNG or WebP images at the resolution you need.
+- [How to convert JPG images to PDF offline, for free](https://pdf-editor.one/guides/jpg-to-pdf/index.md): Combine photos, scans and screenshots into one PDF, one image per page.
+- [How to extract images from a PDF for free](https://pdf-editor.one/guides/extract-images-from-pdf/index.md): Save the original photos and pictures from a PDF, not screenshots of them.
+
+### Protect and privacy
+
+- [How to redact a PDF for free, and check the text is really gone](https://pdf-editor.one/guides/redact-pdf/index.md): Delete names, account numbers and other sensitive details for real, not just hide them.
+- [How to password protect a PDF for free](https://pdf-editor.one/guides/password-protect-pdf/index.md): Encrypt a PDF with AES-256 so only people with the password can open it.
+- [How to remove a password from a PDF (when you know it)](https://pdf-editor.one/guides/remove-pdf-password/index.md): Save an unlocked copy of a PDF you have the password for.
+- [How to remove hidden metadata from a PDF](https://pdf-editor.one/guides/remove-pdf-metadata/index.md): See and strip the author, title, software and dates hidden inside a PDF.
+
+### Optimise
+
+- [How to compress a PDF without losing quality](https://pdf-editor.one/guides/compress-pdf/index.md): Shrink a PDF for email or upload limits while text stays sharp.
+
+## Comparisons with other PDF tools
+
+- [A free Smallpdf alternative that keeps your PDFs on your computer](https://pdf-editor.one/alternatives/smallpdf-alternative/index.md): No daily limits and no uploads, for the jobs people use Smallpdf for most.
+- [A free iLovePDF alternative that works offline](https://pdf-editor.one/alternatives/ilovepdf-alternative/index.md): The core iLovePDF tools, without uploading files or per-task limits.
+- [A free Adobe Acrobat alternative that runs in Chrome](https://pdf-editor.one/alternatives/adobe-acrobat-alternative/index.md): Edit text, redact, sign and protect PDFs without an Acrobat subscription.
+- [A free Sejda alternative with no hourly limits](https://pdf-editor.one/alternatives/sejda-alternative/index.md): Local processing like Sejda Desktop, free and without page or hourly limits.
+- [A free PDF24 alternative that works offline on any computer](https://pdf-editor.one/alternatives/pdf24-alternative/index.md): Offline PDF tools on Mac, Linux and Chromebook too, without ads.
+
+## Optional
+
+- [Privacy policy](https://pdf-editor.one/privacy-policy.html)
+- [Sitemap](https://pdf-editor.one/sitemap.xml)
