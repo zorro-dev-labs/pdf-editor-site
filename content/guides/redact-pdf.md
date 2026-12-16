@@ -97,7 +97,7 @@ Yes. Redaction is part of the free extension, with no limit on files or pages an
 
 ### Do I need Adobe Acrobat Pro to redact a PDF?
 
-No. Offline PDF Editor does true redaction for free in Chrome.
+No. Offline PDF Editor does true redaction for free in Chrome. See how it [compares with Acrobat](/alternatives/adobe-acrobat-alternative/).
 
 ### Does the redaction work in Chrome's built-in PDF viewer?
 
