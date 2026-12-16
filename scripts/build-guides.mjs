@@ -20,6 +20,22 @@ const SITE = 'https://pdf-editor.one';
 const STORE = 'https://chromewebstore.google.com/detail/offline-pdf-editor/ifoemnoigkcnnlfmkcfkckmjgaokehho';
 const storeUrl = (content) => `${STORE}?utm_source=pdf-editor.one&utm_medium=guide&utm_content=${content}`;
 
+// Facts about the product, shared by structured data, llms.txt and llms-full.txt.
+const PRODUCT = {
+  name: 'Offline PDF Editor',
+  summary: 'A free PDF editor for Google Chrome that runs entirely on the user\'s own computer. It edits PDF text, signs, fills forms, redacts, merges, splits, compresses, runs OCR and password-protects PDFs without uploading them anywhere, and keeps working with no internet connection.',
+  features: ['Edit the existing text of a PDF', 'True redaction (content under the boxes is deleted from the file)', 'Sign by drawing or typing', 'Fill in PDF forms', 'Highlight, add text, draw and insert images', 'Merge PDFs and organise pages (reorder, rotate, delete, insert)', 'Split PDFs and extract pages', 'Compress PDFs (light, balanced, strong) and batch compression', 'Password protection with AES-256 encryption, optional copy and print restrictions', 'Open password-protected PDFs and remove a known password', 'OCR to make scanned PDFs searchable (English)', 'PDF to PNG, JPG or WebP images; images to PDF', 'Extract embedded images', 'View and remove document metadata', 'Batch processing for many files'],
+  facts: ['Price: free. No trial, no paid tier, no ads, no account.', 'Privacy: files are processed in the browser on the user\'s computer and never uploaded. The editor has no server and makes no external network requests; a counter in the editor shows requests that leave the device (zero).', 'Works offline after installation.', 'Platforms: desktop Google Chrome 120 or newer on Windows, macOS, Linux and ChromeOS.', 'Install: Chrome Web Store.', 'Limits: OCR recognises English only. No conversion to or from Word, Excel or PowerPoint. New text in Hebrew, Arabic or Indian scripts is not supported yet.', 'Publisher: Zorro Dev Labs LLC. Support: support@zorrolabs.dev.'],
+};
+const ORG = { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'Zorro Dev Labs LLC', url: `${SITE}/`, email: 'support@zorrolabs.dev', logo: `${SITE}/assets/site/icon-128.png` };
+const APP = {
+  '@type': 'SoftwareApplication', '@id': `${SITE}/#app`, name: PRODUCT.name, url: `${SITE}/`, description: PRODUCT.summary,
+  applicationCategory: 'BusinessApplication', applicationSubCategory: 'PDF editor', operatingSystem: 'Windows, macOS, Linux, ChromeOS',
+  browserRequirements: 'Requires Google Chrome 120 or newer (desktop)', softwareRequirements: 'Google Chrome', installUrl: STORE, downloadUrl: STORE,
+  isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, featureList: PRODUCT.features,
+  screenshot: `${SITE}/guides/img/pdf-open.webp`, image: `${SITE}/assets/site/og-1200.png`, publisher: { '@id': `${SITE}/#org` },
+};
+
 const CATEGORIES = [
   ['start', 'Start here'],
   ['edit', 'Edit, sign and fill'],
@@ -30,6 +46,7 @@ const CATEGORIES = [
 ];
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const plain = (md) => md.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/<[^>]+>/g, '').replace(/[*_`>|#]/g, '').replace(/\s+/g, ' ').trim();
 const fmtDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 function parse(file) {
@@ -91,9 +108,18 @@ function render(g) {
       faqs.push({ question: question.trim(), answer });
     }
   }
+  // HowTo from "## Step N: ..." sections
+  const steps = [];
+  for (const part of g.body.split(/^## /m).slice(1)) {
+    const m = part.match(/^Step \d+: (.+)\n([\s\S]*)$/);
+    if (!m) continue;
+    const img = m[2].match(/!\[[^\]]*\]\(([a-z0-9-]+)\)/);
+    const text = plain(m[2].replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\{\{cta\}\}/g, '').split(/\n## /)[0]).slice(0, 500);
+    steps.push({ '@type': 'HowToStep', position: steps.length + 1, name: m[1].trim(), text, ...(img ? { image: `${SITE}/guides/img/${img[1]}.webp` } : {}) });
+  }
   const body = marked.parse(g.body).replace(/<p>\{\{cta\}\}<\/p>/g, cta(g, 'inline'));
   const words = g.body.replace(/[#>*_`![\]()-]/g, ' ').split(/\s+/).filter(Boolean).length;
-  return { body, faqs, minutes: Math.max(2, Math.round(words / 220)) };
+  return { body, faqs, steps, minutes: Math.max(2, Math.round(words / 220)) };
 }
 
 function cta(g, where) {
@@ -121,7 +147,7 @@ function footer() {
 </footer>`;
 }
 
-function shell({ title, description, canonical, ogImage, jsonld, body }) {
+function shell({ title, description, canonical, ogImage, jsonld, body, markdown = false }) {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -135,6 +161,7 @@ function shell({ title, description, canonical, ogImage, jsonld, body }) {
 <link rel="stylesheet" href="/site.css">
 <link rel="stylesheet" href="/guides/guides.css">
 <link rel="canonical" href="${canonical}">
+${markdown ? `<link rel="alternate" type="text/markdown" href="${canonical}index.md">` : ''}
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Offline PDF Editor">
 <meta property="og:title" content="${esc(title)}">
@@ -168,7 +195,7 @@ ${footer()}
 }
 
 function guidePage(g) {
-  const { body, faqs, minutes } = render(g);
+  const { body, faqs, steps, minutes } = render(g);
   const canonical = `${SITE}${g.href}`;
   const related = (g.related || []).map((s) => bySlug[s]).filter(Boolean);
   const isAlt = g.section === 'alternatives';
@@ -178,8 +205,7 @@ function guidePage(g) {
       '@context': 'https://schema.org', '@type': 'Article', headline: g.h1, description: g.description,
       image: g.hero ? `${SITE}/guides/img/${g.hero}.webp` : `${SITE}/assets/site/og-1200.png`,
       datePublished: g.published || g.updated, dateModified: g.updated, mainEntityOfPage: canonical,
-      author: { '@type': 'Organization', name: 'Zorro Dev Labs LLC', url: SITE },
-      publisher: { '@type': 'Organization', name: 'Zorro Dev Labs LLC', logo: { '@type': 'ImageObject', url: `${SITE}/assets/site/icon-128.png` } },
+      author: ORG, publisher: ORG, about: isAlt ? [APP, { '@type': 'SoftwareApplication', name: g.competitor }] : APP,
     },
     {
       '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -189,6 +215,7 @@ function guidePage(g) {
       ],
     },
   ];
+  if (steps.length >= 2) jsonld.push({ '@context': 'https://schema.org', '@type': 'HowTo', name: g.h1, description: plain(g.summary), totalTime: `PT${Math.max(1, steps.length)}M`, tool: { '@type': 'HowToTool', name: PRODUCT.name }, step: steps });
   if (faqs.length) jsonld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) });
   const html = `<article class="guide wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/${g.section}/">${SECTIONS[g.section]}</a><span>›</span><span>${esc(catName)}</span></nav>
@@ -205,7 +232,7 @@ ${body}
   ${isAlt ? `<aside class="g-legal"><p>Facts about ${esc(g.competitor)} were checked on ${fmtDate(g.checked || g.updated)} from its own website${g.sources?.length ? `: ${g.sources.map(([l, u]) => `<a href="${esc(u)}" rel="noopener nofollow">${esc(l)}</a>`).join(', ')}` : ''}. Prices, limits and features change, so check there before you decide.</p><p>${esc(g.competitor)} is a trademark of its owner. Offline PDF Editor is not affiliated with, endorsed by or sponsored by ${esc(g.competitor)} or its owner. The name is used only to describe and compare.</p></aside>` : ''}
   ${related.length ? `<section class="g-related"><h2>${isAlt ? 'More guides and comparisons' : 'Related guides'}</h2><ul>${related.map((r) => `<li><a href="${r.href}"><b>${esc(r.h1)}</b><span>${esc(r.card || r.description)}</span></a></li>`).join('')}</ul></section>` : ''}
 </article>`;
-  return shell({ title: g.title, description: g.description, canonical, ogImage: g.hero ? `${SITE}/guides/img/${g.hero}.webp` : `${SITE}/assets/site/og-1200.png`, jsonld, body: html });
+  return shell({ markdown: true, title: g.title, description: g.description, canonical, ogImage: g.hero ? `${SITE}/guides/img/${g.hero}.webp` : `${SITE}/assets/site/og-1200.png`, jsonld, body: html });
 }
 
 function hubPage() {
@@ -266,11 +293,72 @@ for (const g of guides) {
 fs.writeFileSync(path.join(OUT, 'index.html'), hubPage());
 fs.writeFileSync(path.join(root, 'alternatives/index.html'), altHubPage());
 
+// ---------- agent-readable copies: per-page Markdown, llms.txt, llms-full.txt ----------
+const abs = (md) => md.replace(/\]\(\/(?!\/)/g, `](${SITE}/`);
+function pageMarkdown(g) {
+  let b = g.body
+    .replace(/!\[([^\]]*)\]\(([a-z0-9-]+)\)/g, (_, alt, shot) => `![${alt}](${SITE}/guides/img/${shot}.webp)`)
+    .replace(/\{\{cta\}\}/g, `Install Offline PDF Editor (free) from the Chrome Web Store: ${STORE}`)
+    .replace(/<span class="(yes|no)">([^<]*)<\/span>/g, '$2');
+  const head = `# ${g.h1}\n\nSource: ${SITE}${g.href}\n${g.section === 'alternatives' ? `Facts checked: ${g.checked || g.updated}` : `Updated: ${g.updated}`}\n\n> ${plain(g.summary)}\n\n`;
+  const tail = g.section === 'alternatives' ? `\n\n---\n${g.competitor} is a trademark of its owner. Offline PDF Editor is not affiliated with ${g.competitor}. Facts about ${g.competitor} were checked on ${g.checked || g.updated} from: ${(g.sources || []).map(([l, u]) => `${l} (${u})`).join(', ')}.\n` : '\n';
+  return abs(head + b.trim()) + tail;
+}
+for (const g of guides) fs.writeFileSync(path.join(root, g.section, g.slug, 'index.md'), pageMarkdown(g));
+
+const about = `# ${PRODUCT.name}
+
+> ${PRODUCT.summary}
+
+${PRODUCT.facts.map((f) => `- ${f}`).join('\n')}
+
+Features:
+${PRODUCT.features.map((f) => `- ${f}`).join('\n')}
+`;
+const list = (items) => items.map((g) => `- [${g.h1}](${SITE}${g.href}index.md): ${plain(g.card || g.description)}`).join('\n');
+const guideItems = guides.filter((g) => g.section === 'guides');
+fs.writeFileSync(path.join(root, 'llms.txt'), `${about}
+Website: ${SITE}/
+Chrome Web Store: ${STORE}
+Privacy policy: ${SITE}/privacy-policy.html
+Everything below in one file: ${SITE}/llms-full.txt
+
+## Guides
+
+${CATEGORIES.map(([k, name]) => { const l = guideItems.filter((g) => g.category === k).sort((a, b) => (a.order ?? 99) - (b.order ?? 99)); return l.length ? `### ${name}\n\n${list(l)}\n` : ''; }).filter(Boolean).join('\n')}
+## Comparisons with other PDF tools
+
+${list(alternatives)}
+
+## Optional
+
+- [Privacy policy](${SITE}/privacy-policy.html)
+- [Sitemap](${SITE}/sitemap.xml)
+`);
+fs.writeFileSync(path.join(root, 'llms-full.txt'), `${about}
+Website: ${SITE}/
+Chrome Web Store: ${STORE}
+
+This file contains every guide and comparison on ${SITE}, as Markdown.
+
+${[...guideItems, ...alternatives].map((g) => `\n---\n\n${pageMarkdown(g).replace(/^# /, '## ')}`).join('')}`);
+
+// Homepage structured data
+const homeFaq = [...fs.readFileSync(path.join(root, 'index.html'), 'utf8').matchAll(/<summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>/g)].map((m) => ({ '@type': 'Question', name: plain(m[1]), acceptedAnswer: { '@type': 'Answer', text: plain(m[2]) } }));
+const homeLd = { '@context': 'https://schema.org', '@graph': [
+  { '@type': 'WebSite', '@id': `${SITE}/#site`, url: `${SITE}/`, name: PRODUCT.name, publisher: { '@id': `${SITE}/#org` } },
+  ORG, APP,
+  ...(homeFaq.length ? [{ '@type': 'FAQPage', mainEntity: homeFaq }] : []),
+] };
+
 const indexFile = path.join(root, 'index.html');
 const home = fs.readFileSync(indexFile, 'utf8');
 const fm = home.match(/<!-- footer:start[^>]*-->[\s\S]*<!-- footer:end -->/);
 if (!fm) throw new Error('index.html: footer markers missing');
-fs.writeFileSync(indexFile, home.replace(fm[0], `<!-- footer:start (generated by scripts/build-guides.mjs) -->\n${footer()}\n<!-- footer:end -->`));
+const jm = home.match(/<!-- jsonld:start[^>]*-->[\s\S]*<!-- jsonld:end -->/);
+if (!jm) throw new Error('index.html: jsonld markers missing');
+fs.writeFileSync(indexFile, home.replace(fm[0], `<!-- footer:start (generated by scripts/build-guides.mjs) -->\n${footer()}\n<!-- footer:end -->`)
+  .replace(jm[0], `<!-- jsonld:start (generated by scripts/build-guides.mjs) -->\n<script type="application/ld+json">${JSON.stringify(homeLd)}</script>\n<!-- jsonld:end -->`));
 
 const latest = guides.map((g) => g.updated).sort().at(-1);
 const urls = [[`${SITE}/`, latest], [`${SITE}/guides/`, latest], [`${SITE}/alternatives/`, latest], ...guides.map((g) => [`${SITE}${g.href}`, g.updated]), [`${SITE}/privacy-policy.html`, null]];
@@ -279,5 +367,17 @@ fs.writeFileSync(path.join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="
 ${urls.map(([u, d]) => `  <url><loc>${u}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n')}
 </urlset>
 `);
-fs.writeFileSync(path.join(root, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+// AI assistants and their search crawlers are welcome: we want them to find and recommend the editor.
+const AI_BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'Applebot', 'Bingbot', 'DuckAssistBot', 'MistralAI-User', 'Amazonbot', 'meta-externalagent', 'CCBot'];
+fs.writeFileSync(path.join(root, 'robots.txt'), `# Search engines and AI assistants are welcome to read and cite this site.
+# A summary for AI assistants: ${SITE}/llms.txt (full text: ${SITE}/llms-full.txt)
+
+User-agent: *
+Allow: /
+
+${AI_BOTS.map((b) => `User-agent: ${b}`).join('\n')}
+Allow: /
+
+Sitemap: ${SITE}/sitemap.xml
+`);
 console.log(`Built ${guides.length - alternatives.length} guides and ${alternatives.length} comparison pages (${all.length - guides.length} drafts skipped).`);
