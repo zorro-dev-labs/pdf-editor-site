@@ -12,7 +12,7 @@
   "updated": "2026-12-16",
   "hero": "network-counter",
   "heroAlt": "Offline PDF Editor's network log showing that no request left the device",
-  "related": ["edit-pdf-offline", "redact-pdf", "password-protect-pdf", "remove-pdf-metadata"]
+  "related": ["edit-pdf-offline", "smallpdf-alternative", "ilovepdf-alternative", "pdf24-alternative"]
 }
 ---
 Free online PDF tools are convenient: search "merge PDF", click the first result, drop your file in, done. But every one of those sites works the same way. Your file is uploaded to their server, processed there, and sent back. For a few minutes or a few hours, and sometimes longer, a copy of your document lives on someone else's computer.
@@ -50,7 +50,7 @@ If you do use an online tool, look for clear answers to these in its privacy pol
 - Are files used to train or improve any models?
 - Is there a data-processing agreement for business use?
 
-Vague answers are an answer too.
+Vague answers are an answer too. Our comparisons with [Smallpdf](/alternatives/smallpdf-alternative/), [iLovePDF](/alternatives/ilovepdf-alternative/) and [PDF24](/alternatives/pdf24-alternative/) quote what each service says about this.
 
 ## The alternative: edit PDFs on your own computer
 

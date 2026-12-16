@@ -12,7 +12,7 @@
   "updated": "2026-12-16",
   "hero": "start-screen",
   "heroAlt": "Offline PDF Editor start screen in Chrome with an Open a PDF button",
-  "related": ["is-it-safe-to-upload-pdf-online", "edit-pdf-text", "redact-pdf", "merge-pdf-without-uploading"]
+  "related": ["is-it-safe-to-upload-pdf-online", "edit-pdf-text", "redact-pdf", "adobe-acrobat-alternative"]
 }
 ---
 Most free PDF editors are websites. You upload your file, their server changes it, and you download the result. That works, but your contract, bank statement or medical letter now sits on a computer you don't control.
@@ -111,4 +111,4 @@ Yes. It runs wherever desktop Chrome runs: Windows, macOS, Linux and ChromeOS.
 
 ### Do I need Adobe Acrobat?
 
-No. Offline PDF Editor covers the everyday jobs people buy Acrobat for, such as editing text, signing, redacting, merging, compressing and password protection.
+No. Offline PDF Editor covers the everyday jobs people buy Acrobat for, such as editing text, signing, redacting, merging, compressing and password protection. See the [Acrobat comparison](/alternatives/adobe-acrobat-alternative/).

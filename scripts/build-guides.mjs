@@ -1,5 +1,6 @@
-// Builds the website guides from content/guides/*.md into guides/,
-// plus the hub page, sitemap.xml and robots.txt.
+// Builds the website guides from content/guides/*.md into guides/ and the competitor
+// comparison pages from content/alternatives/*.md into alternatives/, plus both hub pages,
+// sitemap.xml and robots.txt.
 //   node scripts/build-guides.mjs
 // Each .md starts with a JSON front matter block between lines of ---.
 // Guides with "draft": true (wave 3, tools not shipped yet) are skipped.
@@ -13,8 +14,8 @@ import path from 'node:path';
 import { Marked } from 'marked';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const SRC = path.join(root, 'content/guides');
-const OUT = path.join(root, 'guides');
+const SECTIONS = { guides: 'Guides', alternatives: 'Alternatives' };
+const OUT = path.join(root, 'guides'); // guide screenshots live in guides/img
 const SITE = 'https://pdf-editor.one';
 const STORE = 'https://chromewebstore.google.com/detail/offline-pdf-editor/ifoemnoigkcnnlfmkcfkckmjgaokehho';
 const storeUrl = (content) => `${STORE}?utm_source=pdf-editor.one&utm_medium=guide&utm_content=${content}`;
@@ -42,10 +43,17 @@ function parse(file) {
   return { ...meta, body: m[2] };
 }
 
-const all = fs.readdirSync(SRC).filter((f) => f.endsWith('.md') && f !== 'README.md').map((f) => parse(path.join(SRC, f)));
+const all = Object.keys(SECTIONS).flatMap((section) => {
+  const dir = path.join(root, 'content', section);
+  return fs.readdirSync(dir).filter((f) => f.endsWith('.md') && f !== 'README.md')
+    .map((f) => ({ ...parse(path.join(dir, f)), section }))
+    .map((g) => ({ ...g, href: `/${section}/${g.slug}/` }));
+});
 // DRAFTS=1 also builds the drafts, to preview them locally. Never commit that output.
 const guides = all.filter((g) => !g.draft || process.env.DRAFTS);
 const bySlug = Object.fromEntries(guides.map((g) => [g.slug, g]));
+if (Object.keys(bySlug).length !== guides.length) throw new Error('duplicate slug');
+const alternatives = guides.filter((g) => g.section === 'alternatives').sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
 
 function render(g) {
   const marked = new Marked();
@@ -66,7 +74,9 @@ function render(g) {
       link({ href, title, tokens }) {
         const inner = this.parser.parseInline(tokens);
         const ext = /^https?:/.test(href) && !href.startsWith(SITE);
-        if (href.startsWith('/guides/')) { const s = href.split('/')[2]; if (!bySlug[s]) throw new Error(`${g.slug}: link to unknown or draft guide ${s}`); }
+        if (ext) return `<a href="${esc(href)}" rel="noopener nofollow">${inner}</a>`;
+        const m = href.match(/^\/(guides|alternatives)\/([^/]+)\//);
+        if (m && !(bySlug[m[2]] && bySlug[m[2]].section === m[1])) throw new Error(`${g.slug}: link to unknown or draft page ${href}`);
         return `<a href="${esc(href)}"${title ? ` title="${esc(title)}"` : ''}${ext ? ' rel="noopener"' : ''}>${inner}</a>`;
       },
     },
@@ -94,6 +104,22 @@ const ICONS = `<svg width="0" height="0" style="position:absolute" aria-hidden="
 <g id="i-chrome" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="M21.2 8H12M3.9 6.1 8.5 14M10.9 21.9 15.5 14"/></g>
 <g id="i-arrow" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></g>
 </defs></svg>`;
+
+// Footer with link columns, shared by every generated page and written into index.html
+// between the footer markers.
+const FOOTER_GUIDES = [['edit-pdf-text', 'Edit PDF text'], ['redact-pdf', 'Redact a PDF'], ['sign-pdf', 'Sign a PDF'], ['merge-pdf-without-uploading', 'Merge PDFs'], ['split-pdf', 'Split a PDF'], ['compress-pdf', 'Compress a PDF'], ['password-protect-pdf', 'Password protect a PDF'], ['ocr-pdf', 'OCR a scanned PDF']];
+function footer() {
+  const col = (title, links) => `<div class="f-col"><h2>${title}</h2><ul>${links.map(([h, t]) => `<li><a href="${h}">${esc(t)}</a></li>`).join('')}</ul></div>`;
+  return `<footer class="site-footer">
+  <div class="wrap">
+    <div class="f-brand"><a class="brand" href="/"><img src="/assets/site/logo.svg" alt="" width="24" height="24"><span>Offline <em>PDF</em> Editor</span></a><p>A free PDF editor for Chrome. Your files never leave your computer.</p><a class="f-store" href="${storeUrl('footer')}" rel="noopener">Get it on the Chrome Web Store</a></div>
+    ${col('Guides', [...FOOTER_GUIDES.filter(([s]) => bySlug[s]).map(([s, t]) => [bySlug[s].href, t]), ['/guides/', 'All guides']])}
+    ${col('Compare', [...alternatives.map((g) => [g.href, `${g.competitor} alternative`]), ['/alternatives/', 'All comparisons']])}
+    ${col('Product', [['/#features', 'Features'], ['/#privacy', 'Privacy by design'], ['/#faq', 'FAQ'], ['/privacy-policy.html', 'Privacy policy'], ['mailto:support@zorrolabs.dev', 'Support']])}
+  </div>
+  <div class="wrap f-bottom"><span>© 2026 Zorro Dev Labs LLC</span><span>Product names are trademarks of their owners.</span></div>
+</footer>`;
+}
 
 function shell({ title, description, canonical, ogImage, jsonld, body }) {
   return `<!doctype html>
@@ -135,16 +161,7 @@ ${ICONS}
 <main>
 ${body}
 </main>
-<footer>
-  <div class="wrap">
-    <span>© 2026 Zorro Dev Labs LLC</span>
-    <nav aria-label="Footer">
-      <a href="/guides/">Guides</a>
-      <a href="/privacy-policy.html">Privacy policy</a>
-      <a href="mailto:support@zorrolabs.dev">Support</a>
-    </nav>
-  </div>
-</footer>
+${footer()}
 </body>
 </html>
 `;
@@ -152,9 +169,10 @@ ${body}
 
 function guidePage(g) {
   const { body, faqs, minutes } = render(g);
-  const canonical = `${SITE}/guides/${g.slug}/`;
+  const canonical = `${SITE}${g.href}`;
   const related = (g.related || []).map((s) => bySlug[s]).filter(Boolean);
-  const catName = Object.fromEntries(CATEGORIES)[g.category];
+  const isAlt = g.section === 'alternatives';
+  const catName = isAlt ? 'Comparison' : Object.fromEntries(CATEGORIES)[g.category];
   const jsonld = [
     {
       '@context': 'https://schema.org', '@type': 'Article', headline: g.h1, description: g.description,
@@ -166,25 +184,26 @@ function guidePage(g) {
     {
       '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
-        { '@type': 'ListItem', position: 2, name: 'Guides', item: `${SITE}/guides/` },
+        { '@type': 'ListItem', position: 2, name: SECTIONS[g.section], item: `${SITE}/${g.section}/` },
         { '@type': 'ListItem', position: 3, name: g.h1, item: canonical },
       ],
     },
   ];
   if (faqs.length) jsonld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) });
   const html = `<article class="guide wrap">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/guides/">Guides</a><span>›</span><span>${esc(catName)}</span></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/${g.section}/">${SECTIONS[g.section]}</a><span>›</span><span>${esc(catName)}</span></nav>
   <header class="g-head">
     <h1>${esc(g.h1)}</h1>
     <p class="g-lead">${new Marked().parseInline(g.summary)}</p>
-    <p class="g-meta">Updated ${fmtDate(g.updated)} · ${minutes} min read · Works in Chrome on Windows, Mac, Linux and ChromeOS</p>
+    <p class="g-meta">${isAlt ? `Facts checked ${fmtDate(g.checked || g.updated)}` : `Updated ${fmtDate(g.updated)}`} · ${minutes} min read · Works in Chrome on Windows, Mac, Linux and ChromeOS</p>
   </header>
   ${g.hero ? `<figure class="shot hero-shot"><img src="/guides/img/${g.hero}.webp" width="1280" height="800" alt="${esc(g.heroAlt || g.h1)}" fetchpriority="high"></figure>` : ''}
   <div class="g-body">
 ${body}
   </div>
   ${cta(g, 'end')}
-  ${related.length ? `<section class="g-related"><h2>Related guides</h2><ul>${related.map((r) => `<li><a href="/guides/${r.slug}/"><b>${esc(r.h1)}</b><span>${esc(r.card || r.description)}</span></a></li>`).join('')}</ul></section>` : ''}
+  ${isAlt ? `<aside class="g-legal"><p>Facts about ${esc(g.competitor)} were checked on ${fmtDate(g.checked || g.updated)} from its own website${g.sources?.length ? `: ${g.sources.map(([l, u]) => `<a href="${esc(u)}" rel="noopener nofollow">${esc(l)}</a>`).join(', ')}` : ''}. Prices, limits and features change, so check there before you decide.</p><p>${esc(g.competitor)} is a trademark of its owner. Offline PDF Editor is not affiliated with, endorsed by or sponsored by ${esc(g.competitor)} or its owner. The name is used only to describe and compare.</p></aside>` : ''}
+  ${related.length ? `<section class="g-related"><h2>${isAlt ? 'More guides and comparisons' : 'Related guides'}</h2><ul>${related.map((r) => `<li><a href="${r.href}"><b>${esc(r.h1)}</b><span>${esc(r.card || r.description)}</span></a></li>`).join('')}</ul></section>` : ''}
 </article>`;
   return shell({ title: g.title, description: g.description, canonical, ogImage: g.hero ? `${SITE}/guides/img/${g.hero}.webp` : `${SITE}/assets/site/og-1200.png`, jsonld, body: html });
 }
@@ -192,9 +211,9 @@ ${body}
 function hubPage() {
   const canonical = `${SITE}/guides/`;
   const sections = CATEGORIES.map(([key, name]) => {
-    const list = guides.filter((g) => g.category === key).sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+    const list = guides.filter((g) => g.section === 'guides' && g.category === key).sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
     if (!list.length) return '';
-    return `<section class="hub-sec"><h2>${esc(name)}</h2><ul class="hub-list">${list.map((g) => `<li><a href="/guides/${g.slug}/"><b>${esc(g.h1)}</b><span>${esc(g.card || g.description)}</span></a></li>`).join('')}</ul></section>`;
+    return `<section class="hub-sec"><h2>${esc(name)}</h2><ul class="hub-list">${list.map((g) => `<li><a href="${g.href}"><b>${esc(g.h1)}</b><span>${esc(g.card || g.description)}</span></a></li>`).join('')}</ul></section>`;
   }).join('\n');
   const body = `<div class="guide wrap hub">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><span>Guides</span></nav>
@@ -203,31 +222,62 @@ function hubPage() {
     <p class="g-lead">Step-by-step guides for editing, signing, redacting, merging, compressing and protecting PDFs for free, without uploading them to a website. Every guide uses Offline PDF Editor for Chrome, which works with no internet connection.</p>
   </header>
 ${sections}
+${alternatives.length ? `<section class="hub-sec"><h2>Compare with other PDF tools</h2><ul class="hub-list">${alternatives.map((g) => `<li><a href="${g.href}"><b>${esc(g.h1)}</b><span>${esc(g.card || g.description)}</span></a></li>`).join('')}</ul></section>` : ''}
   ${cta(null, 'guides-hub')}
 </div>`;
   const jsonld = [
-    { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'PDF guides', url: canonical, hasPart: guides.map((g) => ({ '@type': 'Article', headline: g.h1, url: `${SITE}/guides/${g.slug}/` })) },
+    { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'PDF guides', url: canonical, hasPart: guides.filter((g) => g.section === 'guides').map((g) => ({ '@type': 'Article', headline: g.h1, url: `${SITE}${g.href}` })) },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` }, { '@type': 'ListItem', position: 2, name: 'Guides', item: canonical }] },
   ];
   return shell({ title: 'Free PDF Guides: Edit, Sign, Merge Without Uploading', description: 'Step-by-step guides to edit, sign, redact, merge, compress and password-protect PDFs for free, on your own computer. No upload, no account, works offline.', canonical, ogImage: `${SITE}/assets/site/og-1200.png`, jsonld, body });
 }
 
+function altHubPage() {
+  const canonical = `${SITE}/alternatives/`;
+  const body = `<div class="guide wrap hub">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><span>Alternatives</span></nav>
+  <header class="g-head">
+    <h1>Free PDF editor alternatives that don't upload your files</h1>
+    <p class="g-lead">How Offline PDF Editor compares with popular PDF websites and desktop apps: where your files go, what's free, and what each one is good at. Facts are checked against each product's own website and dated on every page.</p>
+  </header>
+  <section class="hub-sec"><h2>Comparisons</h2><ul class="hub-list">${alternatives.map((g) => `<li><a href="${g.href}"><b>${esc(g.h1)}</b><span>${esc(g.card || g.description)}</span></a></li>`).join('')}</ul></section>
+  <p class="g-meta">Product names are trademarks of their owners. Offline PDF Editor is not affiliated with them.</p>
+  ${cta(null, 'alternatives-hub')}
+</div>`;
+  const jsonld = [
+    { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'PDF editor alternatives', url: canonical, hasPart: alternatives.map((g) => ({ '@type': 'Article', headline: g.h1, url: `${SITE}${g.href}` })) },
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` }, { '@type': 'ListItem', position: 2, name: 'Alternatives', item: canonical }] },
+  ];
+  return shell({ title: 'Private PDF Editor Alternatives: No Upload, Free', description: 'Compare Offline PDF Editor with Smallpdf, iLovePDF, Adobe Acrobat, Sejda and PDF24: where your files go, what is free, and which tool fits your job.', canonical, ogImage: `${SITE}/assets/site/og-1200.png`, jsonld, body });
+}
+
 // Write pages, removing folders of guides that no longer exist (or became drafts).
-for (const d of fs.readdirSync(OUT, { withFileTypes: true })) {
-  if (d.isDirectory() && d.name !== 'img' && !bySlug[d.name]) fs.rmSync(path.join(OUT, d.name), { recursive: true });
+for (const section of Object.keys(SECTIONS)) {
+  const dir = path.join(root, section);
+  fs.mkdirSync(dir, { recursive: true });
+  for (const d of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (d.isDirectory() && d.name !== 'img' && bySlug[d.name]?.section !== section) fs.rmSync(path.join(dir, d.name), { recursive: true });
+  }
 }
 for (const g of guides) {
-  fs.mkdirSync(path.join(OUT, g.slug), { recursive: true });
-  fs.writeFileSync(path.join(OUT, g.slug, 'index.html'), guidePage(g));
+  fs.mkdirSync(path.join(root, g.section, g.slug), { recursive: true });
+  fs.writeFileSync(path.join(root, g.section, g.slug, 'index.html'), guidePage(g));
 }
 fs.writeFileSync(path.join(OUT, 'index.html'), hubPage());
+fs.writeFileSync(path.join(root, 'alternatives/index.html'), altHubPage());
+
+const indexFile = path.join(root, 'index.html');
+const home = fs.readFileSync(indexFile, 'utf8');
+const fm = home.match(/<!-- footer:start[^>]*-->[\s\S]*<!-- footer:end -->/);
+if (!fm) throw new Error('index.html: footer markers missing');
+fs.writeFileSync(indexFile, home.replace(fm[0], `<!-- footer:start (generated by scripts/build-guides.mjs) -->\n${footer()}\n<!-- footer:end -->`));
 
 const latest = guides.map((g) => g.updated).sort().at(-1);
-const urls = [[`${SITE}/`, latest], [`${SITE}/guides/`, latest], ...guides.map((g) => [`${SITE}/guides/${g.slug}/`, g.updated]), [`${SITE}/privacy-policy.html`, null]];
+const urls = [[`${SITE}/`, latest], [`${SITE}/guides/`, latest], [`${SITE}/alternatives/`, latest], ...guides.map((g) => [`${SITE}${g.href}`, g.updated]), [`${SITE}/privacy-policy.html`, null]];
 fs.writeFileSync(path.join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(([u, d]) => `  <url><loc>${u}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n')}
 </urlset>
 `);
 fs.writeFileSync(path.join(root, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
-console.log(`Built ${guides.length} guides (${all.length - guides.length} drafts skipped).`);
+console.log(`Built ${guides.length - alternatives.length} guides and ${alternatives.length} comparison pages (${all.length - guides.length} drafts skipped).`);
