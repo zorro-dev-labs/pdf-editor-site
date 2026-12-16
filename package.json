@@ -1,0 +1,12 @@
+{
+  "name": "pdf-editor-site",
+  "private": true,
+  "description": "Website for Offline PDF Editor: pdf-editor.one",
+  "type": "module",
+  "scripts": {
+    "guides": "node scripts/build-guides.mjs"
+  },
+  "devDependencies": {
+    "marked": "^18.4.2"
+  }
+}
